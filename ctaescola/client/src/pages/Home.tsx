@@ -498,6 +498,63 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="students-showcase section-pad" id="alunos-cta" aria-labelledby="students-showcase-title">
+          <div className="students-showcase__head">
+            <div>
+              <Eyebrow light>NOSSOS ALUNOS · ORGULHO DE SER CTA</Eyebrow>
+              <h2 id="students-showcase-title">Quem constrói o futuro<br /><em>veste a camisa do CTA.</em></h2>
+            </div>
+            <div className="students-showcase__aside">
+              <p>Estudantes reais das unidades Bangu e Campo Grande que vivem a prática nos laboratórios, projetos aplicados e conquistas no mercado de trabalho.</p>
+              <div className="students-showcase__actions">
+                <a className="button button--gold" href={APPLY}>
+                  Faça parte dessa turma <ArrowRight size={16} />
+                </a>
+                <a className="button button--outline" href="/bolsao.html">
+                  Participar do Bolsão <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="students-stage__grid" id="students-stage-grid">
+            <article className="student-portrait-card">
+              <div className="student-portrait-card__stage">
+                <img className="student-portrait-card__img" src="/aluno-cta-1.png" alt="Estudante do CTA Escola Técnica sorrindo com uniforme institucional" loading="lazy" />
+              </div>
+              <div className="student-portrait-card__meta">
+                <span className="student-portrait-card__tag">ALUNA CTA</span>
+                <span className="student-portrait-card__label">Formação Técnica</span>
+              </div>
+            </article>
+            <article className="student-portrait-card">
+              <div className="student-portrait-card__stage">
+                <img className="student-portrait-card__img" src="/aluno-cta-2.png" alt="Aluna do CTA Escola Técnica vestindo uniforme branco e amarelo" loading="lazy" />
+              </div>
+              <div className="student-portrait-card__meta">
+                <span className="student-portrait-card__tag">ALUNA CTA</span>
+                <span className="student-portrait-card__label">Vivência Prática</span>
+              </div>
+            </article>
+            <article className="student-portrait-card">
+              <div className="student-portrait-card__stage">
+                <img className="student-portrait-card__img" src="/aluno-cta-3.png" alt="Aluno do CTA Escola Técnica vestindo uniforme azul marinho e amarelo" loading="lazy" />
+              </div>
+              <div className="student-portrait-card__meta">
+                <span className="student-portrait-card__tag">ALUNO CTA</span>
+                <span className="student-portrait-card__label">Futuro Profissional</span>
+              </div>
+            </article>
+          </div>
+
+          <div className="students-showcase__foot">
+            <p><strong>Unidades Bangu &amp; Campo Grande:</strong> turmas de Ensino Médio Técnico, Pós-Médio e cursos com foco real na prática.</p>
+            <a className="text-link" style={{ color: "var(--gold)" }} href="#comunidade">
+              Ver histórias da Comunidade CTA <ArrowRight size={16} />
+            </a>
+          </div>
+        </section>
+
         <section className="career-trail-section section-pad" id="trilhas" aria-labelledby="trilhas-title">
           <div className="career-trail-header">
             <div>
@@ -764,14 +821,14 @@ export default function Home() {
             <article className="life-card evento-card">
               <a href="/eventos.html#projetech" className="evento-card__media-link">
                 <div className="life-card__media">
-                  <img src="/hero-slide-2.jpg" alt="[PREENCHER: texto alternativo da foto de capa do PROJETECH]" width="1200" height="800" loading="lazy" />
-                  <span className="life-card__tag">[PREENCHER: ano do PROJETECH]</span>
+                  <img src="/hero-slide-2.jpg" alt="Estudantes apresentando projetos aplicados na mostra tecnológica PROJETECH do CTA" width="1200" height="800" loading="lazy" />
+                  <span className="life-card__tag">Edição Anual</span>
                 </div>
               </a>
               <div className="life-card__body">
-                <span className="life-card__meta">[PREENCHER: tipo/categoria do evento PROJETECH — ex.: Mostra Tecnológica]</span>
+                <span className="life-card__meta">Mostra Tecnológica</span>
                 <h3>PROJETECH</h3>
-                <p>[PREENCHER: descrição curta do PROJETECH]</p>
+                <p>Exposição de protótipos, projetos aplicados e soluções criadas pelas turmas de Eletrotécnica, Enfermagem e Informática.</p>
                 <a className="evento-card__cta" href="/eventos.html#projetech">
                   Ver álbum de fotos <ArrowRight size={15} />
                 </a>
@@ -781,14 +838,14 @@ export default function Home() {
             <article className="life-card evento-card">
               <a href="/eventos.html#olimptech" className="evento-card__media-link">
                 <div className="life-card__media">
-                  <img src="/hero-slide-1.jpg" alt="[PREENCHER: texto alternativo da foto de capa do OLIMPTECH]" width="1200" height="800" loading="lazy" />
-                  <span className="life-card__tag">[PREENCHER: ano do OLIMPTECH]</span>
+                  <img src="/hero-slide-1.jpg" alt="Alunos participando de desafios práticos e integração na OLIMPTECH do CTA" width="1200" height="800" loading="lazy" />
+                  <span className="life-card__tag">Edição Anual</span>
                 </div>
               </a>
               <div className="life-card__body">
-                <span className="life-card__meta">[PREENCHER: tipo/categoria do evento OLIMPTECH — ex.: Olimpíada / Competição Acadêmica]</span>
+                <span className="life-card__meta">Olimpíada Acadêmica</span>
                 <h3>OLIMPTECH</h3>
-                <p>[PREENCHER: descrição curta do OLIMPTECH]</p>
+                <p>Desafios técnicos, trabalho em equipe e integração entre turmas com premiação para os destaques acadêmicos do CTA.</p>
                 <a className="evento-card__cta" href="/eventos.html#olimptech">
                   Ver álbum de fotos <ArrowRight size={15} />
                 </a>
@@ -803,13 +860,13 @@ export default function Home() {
                     <strong>CERIMÔNIA DO JALECO</strong>
                     <span>Fotos em organização</span>
                   </div>
-                  <span className="life-card__tag">[PREENCHER: ano da Cerimônia do Jaleco]</span>
+                  <span className="life-card__tag">Solenidade</span>
                 </div>
               </a>
               <div className="life-card__body">
-                <span className="life-card__meta">[PREENCHER: tipo/categoria do evento Cerimônia do Jaleco — ex.: Solenidade da Saúde]</span>
+                <span className="life-card__meta">Solenidade da Saúde</span>
                 <h3>CERIMÔNIA DO JALECO</h3>
-                <p>[PREENCHER: descrição curta da Cerimônia do Jaleco]</p>
+                <p>Celebração simbólica de acolhimento, ética profissional e compromisso com o cuidado para os estudantes de Enfermagem.</p>
                 <a className="evento-card__cta" href="/eventos.html#cerimonia-do-jaleco">
                   Ver detalhes do evento <ArrowRight size={15} />
                 </a>

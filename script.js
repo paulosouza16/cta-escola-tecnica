@@ -39,6 +39,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Dropdown de Login no cabeçalho (suporte a clique/toque no mobile e tecla Escape)
+  const loginDropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
+  if (loginDropdowns.length > 0) {
+    function closeAllLoginDropdowns() {
+      loginDropdowns.forEach((dd) => {
+        dd.classList.remove("nav-dropdown--open");
+        const trigger = dd.querySelector(".header-login-btn");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    loginDropdowns.forEach((dd) => {
+      const trigger = dd.querySelector(".header-login-btn");
+      if (!trigger) return;
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains("nav-dropdown--open");
+        closeAllLoginDropdowns();
+        if (willOpen) {
+          dd.classList.add("nav-dropdown--open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".nav-dropdown")) {
+        closeAllLoginDropdowns();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllLoginDropdowns();
+      }
+    });
+  }
+
   // Hero Slider
   const slider = document.getElementById("hero-slider");
   if (slider) {
@@ -185,11 +224,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const emailConfirmEl = document.getElementById("emailConfirm");
       const telefoneEl = document.getElementById("telefone");
       const segmentoEl = document.getElementById("segmento");
+      const unidadeEl = document.getElementById("unidade");
       const cursoEl = document.getElementById("curso");
       const comoConheceuEl = document.getElementById("comoConheceu");
 
       const errorNome = document.getElementById("error-nome");
       const errorEmail = document.getElementById("error-email");
+      const errorUnidade = document.getElementById("error-unidade");
       const errorCurso = document.getElementById("error-curso");
 
       const nome = nomeEl ? nomeEl.value.trim() : "";
@@ -197,6 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const emailConfirm = emailConfirmEl ? emailConfirmEl.value.trim() : "";
       const telefone = telefoneEl ? telefoneEl.value.trim() : "";
       const segmento = segmentoEl ? segmentoEl.value : "";
+      const unidade = unidadeEl ? unidadeEl.value : "";
       const curso = cursoEl ? cursoEl.value : "";
       const comoConheceu = comoConheceuEl ? comoConheceuEl.value : "";
 
@@ -226,7 +268,17 @@ document.addEventListener("DOMContentLoaded", () => {
         errorEmail?.classList.add("icon-hidden");
       }
 
-      if (!curso) {
+      if (!unidade || !ALLOWED_ENROLL_COURSES[unidade]) {
+        valid = false;
+        unidadeEl?.classList.add("form-select--error");
+        errorUnidade?.classList.remove("icon-hidden");
+      } else {
+        unidadeEl?.classList.remove("form-select--error");
+        errorUnidade?.classList.add("icon-hidden");
+      }
+
+      const allowedCoursesForUnit = ALLOWED_ENROLL_COURSES[unidade] || [];
+      if (!curso || (unidade && !allowedCoursesForUnit.includes(curso))) {
         valid = false;
         cursoEl?.classList.add("form-select--error");
         errorCurso?.classList.remove("icon-hidden");
@@ -253,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 nome: { stringValue: nome },
                 email: { stringValue: email.toLowerCase() },
                 telefone: { stringValue: telefone },
-                unidade: { stringValue: (document.getElementById("unidade")?.value || "") },
+                unidade: { stringValue: unidade },
                 curso: { stringValue: curso },
                 segmento: { stringValue: segmento || "" },
                 comoConheceu: { stringValue: comoConheceu || "" },
@@ -275,6 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div><strong>E-mail:</strong> ${email}</div>
           ${telefone ? `<div><strong>Telefone:</strong> ${telefone}</div>` : ""}
           ${segmento ? `<div><strong>Segmento:</strong> ${segmento}</div>` : ""}
+          <div><strong>Unidade de interesse:</strong> ${unidade}</div>
           <div><strong>Curso de interesse:</strong> ${curso}</div>
           ${comoConheceu ? `<div><strong>Como nos conheceu:</strong> ${comoConheceu}</div>` : ""}
         `;
@@ -286,6 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `• E-mail: ${email}`,
         telefone ? `• Telefone: ${telefone}` : null,
         segmento ? `• Segmento: ${segmento}` : null,
+        `• Unidade: ${unidade}`,
         `• Curso de interesse: ${curso}`,
         comoConheceu ? `• Como conheceu: ${comoConheceu}` : null,
       ].filter(Boolean);
@@ -629,6 +683,24 @@ document.addEventListener("DOMContentLoaded", () => {
         ageBanner.textContent = `Candidato com ${age} anos (maior de 18 anos): os dados do responsável são opcionais. Você pode avançar para a Etapa 3.`;
       }
     }
+
+    const step1NextBtn = document.getElementById("bolsao-step1-next");
+    const step3PrevBtn = document.getElementById("bolsao-step3-prev");
+    const step2Indicator = document.querySelector('[data-step-indicator="2"]');
+    const step2Label = step2Indicator?.querySelector(".bolsao-step-indicator__label");
+    const arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+    if (age !== null && !under18) {
+      if (step1NextBtn) step1NextBtn.innerHTML = `Continuar para Unidade e Curso ${arrowSvg}`;
+      if (step3PrevBtn) step3PrevBtn.textContent = "Voltar aos Dados Pessoais";
+      if (step2Indicator) step2Indicator.classList.add("bolsao-step-indicator--skipped");
+      if (step2Label) step2Label.textContent = "Responsável (+18 opt.)";
+    } else {
+      if (step1NextBtn) step1NextBtn.innerHTML = `Continuar para Responsável ${arrowSvg}`;
+      if (step3PrevBtn) step3PrevBtn.textContent = "Voltar ao Responsável";
+      if (step2Indicator) step2Indicator.classList.remove("bolsao-step-indicator--skipped");
+      if (step2Label) step2Label.textContent = "Responsável";
+    }
   }
 
   function setFieldError(inputEl, errorId, hasError, customMsg) {
@@ -862,27 +934,25 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="bolsao-review-grid">
           <div><strong>Nome:</strong> ${escapeHTML(nomeInput?.value)}</div>
           <div><strong>Nascimento:</strong> ${escapeHTML(nascimentoInput?.value)}${age !== null ? ` (${age} anos)` : ""}</div>
-          <div><strong>CPF:</strong> ${escapeHTML(cpfInput?.value)}</div>
           <div><strong>WhatsApp:</strong> ${escapeHTML(whatsappInput?.value)}</div>
           <div><strong>E-mail:</strong> ${escapeHTML(emailInput?.value)}</div>
         </div>
       </div>
+      ${
+        under18 || respNome
+          ? `
       <div class="bolsao-review-group">
         <div class="bolsao-review-group__head">
           <strong>2. Responsável Legal ${under18 ? "(Obrigatório)" : "(Opcional)"}</strong>
           <button type="button" class="bolsao-review-edit" data-goto-step="2">Editar Etapa 2</button>
         </div>
         <div class="bolsao-review-grid">
-          ${
-            respNome
-              ? `
-            <div><strong>Nome:</strong> ${escapeHTML(respNomeInput?.value)}</div>
-            <div><strong>WhatsApp:</strong> ${escapeHTML(respWhatsappInput?.value)}</div>
-          `
-              : `<div>Não informado (candidato maior de 18 anos).</div>`
-          }
+          <div><strong>Nome:</strong> ${escapeHTML(respNomeInput?.value)}</div>
+          <div><strong>WhatsApp:</strong> ${escapeHTML(respWhatsappInput?.value)}</div>
         </div>
-      </div>
+      </div>`
+          : ""
+      }
       <div class="bolsao-review-group">
         <div class="bolsao-review-group__head">
           <strong>3. Unidade, Curso e Escolaridade</strong>
@@ -1006,7 +1076,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const edicaoBolsao =
-      bolsaoForm.getAttribute("data-edicao") || "[PREENCHER: código da edição — ex.: BOLSAO-CTA-2026]";
+      bolsaoForm.getAttribute("data-edicao") || "BOLSAO-CTA-2026";
     const apiUrl = (bolsaoForm.getAttribute("data-api-url") || "").trim();
     const emailClean = (emailInput ? emailInput.value.trim() : "").toLowerCase();
     const dedupeKey = `${edicaoBolsao}::${emailClean}`;
@@ -1104,9 +1174,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       saveLocalDuplicateRegistry(dedupeKey, {
         protocolo,
+        nome: payload.nome,
         email: payload.email,
+        whatsapp: payload.whatsapp,
         unidade: payload.unidade,
         curso: payload.curso,
+        escolaridade: payload.escolaridade,
         createdAt: payload.enviadoEm,
       });
 
