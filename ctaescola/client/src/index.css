@@ -3442,224 +3442,248 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Vitrine de Alunos CTA (PNG Recortados na Home)
+   Fotos PNG de Alunos integradas aos textos da Home (Hero, Modalidades e CTA)
    ========================================================================== */
-.students-showcase {
+.hero:has(.hero-grid--with-student) {
+  padding-top: 52px;
+  padding-left: max(24px, calc((100vw - 1380px) / 2));
+  padding-right: max(24px, calc((100vw - 1380px) / 2));
+}
+.hero:has(.hero-grid--with-student) .hero-bottomline {
+  max-width: 1380px;
+}
+.hero-grid--with-student {
+  max-width: 1380px;
+  min-height: 520px;
+  grid-template-columns: minmax(205px, 270px) minmax(0, 1fr) minmax(0, 1.04fr);
+  align-items: end;
+  gap: 26px;
+}
+.hero-grid--with-student .hero-copy {
+  align-self: center;
+  padding: 24px 0 46px;
+}
+.hero-grid--with-student .hero-copy h1 {
+  font-size: clamp(36px, 3.85vw, 58px);
+  line-height: 1.07;
+}
+.hero-grid--with-student .hero-visual {
+  align-self: center;
+  min-height: 416px;
+}
+.hero-student {
   position: relative;
-  padding-top: 92px;
-  padding-bottom: 96px;
-  background: var(--navy-deep);
-  color: white;
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, .07);
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
-}
-.students-showcase::before {
-  content: '';
-  position: absolute;
-  width: 620px;
-  height: 620px;
-  left: -180px;
-  top: -260px;
-  border: 1px solid rgba(255, 216, 0, .10);
-  border-radius: 50%;
-  box-shadow: 0 0 0 55px rgba(255, 216, 0, .02), 0 0 0 110px rgba(255, 216, 0, .015);
-  pointer-events: none;
-}
-.students-showcase__head {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 44px;
-  margin-bottom: 42px;
-}
-.students-showcase__head h2 {
-  margin: 0;
-  color: white;
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(34px, 4vw, 52px);
-  font-weight: 600;
-  letter-spacing: -.05em;
-  line-height: 1.1;
-}
-.students-showcase__head h2 em {
-  color: var(--gold);
-  font-style: normal;
-  font-weight: 500;
-}
-.students-showcase__aside {
-  width: min(440px, 46%);
-}
-.students-showcase__aside p {
-  margin: 0 0 18px;
-  color: #c1cad6;
-  font-size: 13.5px;
-  line-height: 1.75;
-}
-.students-showcase__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.students-stage__grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-  align-items: stretch;
-}
-.student-portrait-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 216, 0, .20);
-  background: linear-gradient(170deg, #244374 0%, #162c50 56%, #0e1d36 100%);
-  overflow: hidden;
-  box-shadow: 0 20px 48px rgba(4, 10, 22, .36);
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-}
-.student-portrait-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255, 216, 0, .55);
-  box-shadow: 0 26px 56px rgba(4, 10, 22, .5);
-}
-.student-portrait-card__stage {
-  position: relative;
-  height: 360px;
-  padding: 24px 18px 0;
+  z-index: 2;
+  align-self: end;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  overflow: hidden;
+  height: 100%;
+  pointer-events: none;
 }
-.student-portrait-card__stage::before {
+.hero-student::before {
   content: '';
   position: absolute;
-  width: 240px;
-  height: 240px;
-  top: 42px;
+  width: 255px;
+  height: 255px;
+  bottom: 56px;
   left: 50%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 216, 0, .26) 0%, rgba(255, 255, 255, .08) 46%, transparent 72%);
-  border: 1px solid rgba(255, 216, 0, .22);
+  background: radial-gradient(circle, rgba(255, 216, 0, .24) 0%, rgba(41, 79, 158, .30) 46%, transparent 74%);
+  border: 1px solid rgba(255, 216, 0, .18);
   pointer-events: none;
-  transition: transform .4s ease, opacity .4s ease;
 }
-.student-portrait-card:hover .student-portrait-card__stage::before {
-  transform: translateX(-50%) scale(1.07);
-}
-.student-portrait-card__stage::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 54px;
-  background: linear-gradient(180deg, transparent 0%, rgba(11, 23, 43, .62) 100%);
-  pointer-events: none;
-  z-index: 2;
-}
-.student-portrait-card__img {
+.hero-student__img {
   position: relative;
   z-index: 1;
-  height: 100%;
-  max-height: 336px;
+  height: clamp(385px, 34vw, 490px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 16px 26px rgba(6, 13, 28, .55));
-  transition: transform .38s ease;
+  filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .52));
 }
-.student-portrait-card:hover .student-portrait-card__img {
-  transform: scale(1.035) translateY(-4px);
+
+.path-section--with-student {
+  padding-bottom: 0;
+  overflow: hidden;
+  align-items: stretch;
+  gap: 54px;
 }
-.student-portrait-card__meta {
+.path-section--with-student .path-options {
+  padding-bottom: 88px;
+}
+.path-copy--with-student {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 195px;
+  gap: 12px;
+  align-items: end;
+  padding-top: 8px;
+}
+.path-copy__inner {
+  padding-bottom: 72px;
+}
+.path-copy__inner > p {
+  max-width: 340px;
+  margin: 21px 0 26px;
+  color: #bfcbda;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.path-student {
   position: relative;
-  z-index: 3;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 18px;
-  background: rgba(8, 18, 36, .88);
-  border-top: 1px solid rgba(255, 216, 0, .18);
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
 }
-.student-portrait-card__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--gold);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.student-portrait-card__tag::before {
+.path-student::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  position: absolute;
+  width: 195px;
+  height: 195px;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
   border-radius: 50%;
-  background: var(--gold);
+  background: radial-gradient(circle, rgba(255, 216, 0, .22) 0%, rgba(255, 255, 255, .07) 52%, transparent 74%);
+  border: 1px solid rgba(255, 216, 0, .14);
+  pointer-events: none;
 }
-.student-portrait-card__label {
-  color: #dbe4f2;
-  font-family: 'Manrope', sans-serif;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.students-showcase__foot {
+.path-student__img {
   position: relative;
   z-index: 1;
-  margin-top: 26px;
-  padding: 16px 22px;
+  height: 345px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .45));
+}
+
+.closing-cta--with-student {
+  padding-bottom: 0;
+  align-items: flex-end;
+}
+.closing-cta--with-student .closing-cta__copy {
+  padding-bottom: 70px;
+  max-width: 520px;
+}
+.closing-cta--with-student .closing-cta__side {
+  padding-bottom: 70px;
+  align-self: center;
+}
+.closing-cta__student {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid rgba(255, 255, 255, .10);
+  align-items: flex-end;
+  justify-content: center;
+  flex: 0 0 auto;
+  pointer-events: none;
 }
-.students-showcase__foot p {
-  margin: 0;
-  color: #c8d2e1;
-  font-size: 12.5px;
+.closing-cta__student::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 216, 0, .26) 0%, rgba(41, 79, 158, .38) 48%, transparent 74%);
+  border: 1px solid rgba(255, 216, 0, .18);
+  pointer-events: none;
 }
-.students-showcase__foot strong {
-  color: white;
+.closing-cta__student-img {
+  position: relative;
+  z-index: 1;
+  height: 350px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .52));
 }
+
 .bolsao-step-indicator--skipped {
   opacity: .68;
   border-style: dashed;
 }
 
-@media (max-width: 960px) {
-  .students-showcase__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+@media (max-width: 1120px) {
+  .hero-grid--with-student {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 24px;
   }
-  .students-showcase__aside {
+  .hero-grid--with-student .hero-visual {
+    grid-column: 1 / -1;
+    min-height: 360px;
+    padding-bottom: 24px;
+  }
+  .hero-grid--with-student .hero-photo-wrap {
     width: 100%;
+    height: 360px;
+  }
+  .hero-student__img {
+    height: 345px;
+  }
+  .path-copy--with-student {
+    grid-template-columns: 1fr;
+  }
+  .path-copy__inner {
+    padding-bottom: 20px;
+  }
+  .path-student__img {
+    height: 280px;
   }
 }
 @media (max-width: 760px) {
-  .students-showcase {
-    padding-top: 68px;
-    padding-bottom: 72px;
+  .hero:has(.hero-grid--with-student) {
+    padding-top: 32px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
-  .student-portrait-card__stage {
-    height: 310px;
+  .hero-grid--with-student {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    min-height: auto;
   }
-  .student-portrait-card__img {
-    max-height: 286px;
+  .hero-grid--with-student .hero-copy {
+    order: 1;
+    padding: 12px 0 8px;
+  }
+  .hero-student {
+    order: 2;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .hero-student__img {
+    height: 265px;
+  }
+  .hero-grid--with-student .hero-visual {
+    order: 3;
+    min-height: 260px;
+    padding-bottom: 12px;
+  }
+  .hero-grid--with-student .hero-photo-wrap {
+    height: clamp(250px, 68vw, 340px);
+  }
+  .path-section--with-student .path-options {
+    padding-bottom: 52px;
+  }
+  .closing-cta--with-student .closing-cta__copy {
+    padding-bottom: 24px;
+  }
+  .closing-cta__student {
+    margin-top: 8px;
+  }
+  .closing-cta__student-img {
+    height: 260px;
   }
 }
 

@@ -374,7 +374,14 @@ export default function Home() {
 
       <main id="conteudo">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-grid">
+          <div className="hero-grid hero-grid--with-student">
+            <div className="hero-student" aria-hidden="true">
+              <img
+                className="hero-student__img"
+                src="/aluno-cta-2.png"
+                alt="Aluna do CTA Escola Técnica vestindo uniforme branco e amarelo"
+              />
+            </div>
             <div className="hero-copy">
               <Eyebrow light>CTA · ESCOLA TÉCNICA</Eyebrow>
               <h1 id="hero-title">Seu futuro não espera.<br /><em>Prepare-se para ele.</em></h1>
@@ -498,63 +505,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="students-showcase section-pad" id="alunos-cta" aria-labelledby="students-showcase-title">
-          <div className="students-showcase__head">
-            <div>
-              <Eyebrow light>NOSSOS ALUNOS · ORGULHO DE SER CTA</Eyebrow>
-              <h2 id="students-showcase-title">Quem constrói o futuro<br /><em>veste a camisa do CTA.</em></h2>
-            </div>
-            <div className="students-showcase__aside">
-              <p>Estudantes reais das unidades Bangu e Campo Grande que vivem a prática nos laboratórios, projetos aplicados e conquistas no mercado de trabalho.</p>
-              <div className="students-showcase__actions">
-                <a className="button button--gold" href={APPLY}>
-                  Faça parte dessa turma <ArrowRight size={16} />
-                </a>
-                <a className="button button--outline" href="/bolsao.html">
-                  Participar do Bolsão <ArrowUpRight size={16} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="students-stage__grid" id="students-stage-grid">
-            <article className="student-portrait-card">
-              <div className="student-portrait-card__stage">
-                <img className="student-portrait-card__img" src="/aluno-cta-1.png" alt="Estudante do CTA Escola Técnica sorrindo com uniforme institucional" loading="lazy" />
-              </div>
-              <div className="student-portrait-card__meta">
-                <span className="student-portrait-card__tag">ALUNA CTA</span>
-                <span className="student-portrait-card__label">Formação Técnica</span>
-              </div>
-            </article>
-            <article className="student-portrait-card">
-              <div className="student-portrait-card__stage">
-                <img className="student-portrait-card__img" src="/aluno-cta-2.png" alt="Aluna do CTA Escola Técnica vestindo uniforme branco e amarelo" loading="lazy" />
-              </div>
-              <div className="student-portrait-card__meta">
-                <span className="student-portrait-card__tag">ALUNA CTA</span>
-                <span className="student-portrait-card__label">Vivência Prática</span>
-              </div>
-            </article>
-            <article className="student-portrait-card">
-              <div className="student-portrait-card__stage">
-                <img className="student-portrait-card__img" src="/aluno-cta-3.png" alt="Aluno do CTA Escola Técnica vestindo uniforme azul marinho e amarelo" loading="lazy" />
-              </div>
-              <div className="student-portrait-card__meta">
-                <span className="student-portrait-card__tag">ALUNO CTA</span>
-                <span className="student-portrait-card__label">Futuro Profissional</span>
-              </div>
-            </article>
-          </div>
-
-          <div className="students-showcase__foot">
-            <p><strong>Unidades Bangu &amp; Campo Grande:</strong> turmas de Ensino Médio Técnico, Pós-Médio e cursos com foco real na prática.</p>
-            <a className="text-link" style={{ color: "var(--gold)" }} href="#comunidade">
-              Ver histórias da Comunidade CTA <ArrowRight size={16} />
-            </a>
-          </div>
-        </section>
-
         <section className="career-trail-section section-pad" id="trilhas" aria-labelledby="trilhas-title">
           <div className="career-trail-header">
             <div>
@@ -629,12 +579,17 @@ export default function Home() {
           ))}
         </section>
 
-        <section className="path-section" id="sobre" aria-labelledby="path-title">
-          <div className="path-copy">
-            <Eyebrow light>MAIS DO QUE UM CURSO</Eyebrow>
-            <h2 id="path-title">Um próximo passo<br />do seu jeito.</h2>
-            <p>Da formação técnica ao ensino médio e à educação de jovens e adultos, o CTA oferece diferentes possibilidades para seguir aprendendo em cada etapa.</p>
-            <a className="button button--gold" href="/nossos-cursos">Conheça a proposta <ArrowUpRight size={16} /></a>
+        <section className="path-section path-section--with-student" id="sobre" aria-labelledby="path-title">
+          <div className="path-copy path-copy--with-student">
+            <div className="path-copy__inner">
+              <Eyebrow light>MAIS DO QUE UM CURSO</Eyebrow>
+              <h2 id="path-title">Um próximo passo<br />do seu jeito.</h2>
+              <p>Da formação técnica ao ensino médio e à educação de jovens e adultos, o CTA oferece diferentes possibilidades para seguir aprendendo em cada etapa.</p>
+              <a className="button button--gold" href="/nossos-cursos">Conheça a proposta <ArrowUpRight size={16} /></a>
+            </div>
+            <div className="path-student" aria-hidden="true">
+              <img className="path-student__img" src="/aluno-cta-1.png" alt="Aluna do CTA Escola Técnica sorrindo com camisa polo institucional" loading="lazy" />
+            </div>
           </div>
           <div className="path-options">
             <div className="path-card path-card--featured">
@@ -985,7 +940,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="closing-cta" id="contato" aria-labelledby="closing-title">
+        <section className="closing-cta closing-cta--with-student" id="contato" aria-labelledby="closing-title">
           <div className="closing-cta__ornament" aria-hidden="true"><span /><span /><span /></div>
           <div className="closing-cta__copy">
             <Eyebrow light>SEU PRÓXIMO CAPÍTULO COMEÇA AQUI</Eyebrow>
@@ -995,6 +950,9 @@ export default function Home() {
               <a className="button button--gold" href={APPLY}>Acessar inscrição <ArrowUpRight size={16} /></a>
               <a className="button button--outline" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> Falar pelo WhatsApp</a>
             </div>
+          </div>
+          <div className="closing-cta__student" aria-hidden="true">
+            <img className="closing-cta__student-img" src="/aluno-cta-3.png" alt="Aluno do CTA Escola Técnica vestindo uniforme azul marinho e amarelo" loading="lazy" />
           </div>
           <div className="closing-cta__side">
             <span className="closing-cta__label">CTA ESCOLA TÉCNICA</span>
