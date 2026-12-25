@@ -6672,3 +6672,305 @@ textarea:focus-visible {
     height: 260px;
   }
 }
+
+/* ==========================================================================
+   Etapa 2 — Login Seguro (Mostrar/Ocultar Senha, Reset, Verificação)
+   e Comunicados Diários / Newsletter
+   ========================================================================== */
+.password-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field-wrap .form-input {
+  width: 100%;
+  padding-right: 78px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 5px 9px;
+  border: 1px solid #d4d9e2;
+  border-radius: 4px;
+  background: #f6f7fa;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.password-toggle-btn:hover {
+  background: #e9eef6;
+  border-color: var(--navy);
+}
+
+.auth-helper-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.auth-text-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-text-link:hover {
+  color: #1f4b85;
+}
+
+.auth-reset-box {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid #d8dee8;
+  border-radius: 6px;
+  background: #f8f9fc;
+}
+
+.auth-reset-box h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.auth-reset-box p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #4b5565;
+}
+
+.secretaria-verify-gate {
+  padding: 8px 0;
+}
+
+.bolsao-alert--success {
+  border: 1px solid #86efac;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.secretaria-mode-bar--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.comunicados-unread-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-size: 11px;
+  font-weight: 800;
+  margin-left: 4px;
+}
+
+.newsletter-pref-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border: 1px solid #d8dee8;
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  background: #f8f9fc;
+}
+
+.newsletter-pref-card__eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: #5b6678;
+  margin-bottom: 4px;
+}
+
+.newsletter-pref-card__copy strong {
+  display: block;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.newsletter-pref-card__copy p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #4b5565;
+}
+
+.comunicados-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 16px 0 18px;
+}
+
+.comunicados-toolbar .form-field {
+  flex: 1 1 260px;
+  margin-bottom: 0;
+}
+
+.comunicados-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comunicado-card {
+  padding: 18px 20px;
+  border: 1px solid #dce1ea;
+  border-radius: 6px;
+  background: #ffffff;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.comunicado-card--pinned {
+  border-left: 4px solid var(--gold);
+  background: #fffdf5;
+}
+
+.comunicado-card--read {
+  opacity: 0.88;
+}
+
+.comunicado-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.comunicado-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef2f8;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.comunicado-tag--audience {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.comunicado-tag--pinned {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.comunicado-card__date {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.comunicado-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: var(--navy);
+}
+
+.comunicado-card__summary {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.comunicado-card__body {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #3f4b5b;
+  white-space: pre-line;
+}
+
+.comunicado-card__footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eef1f6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.painel-comunicados-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e7f0;
+}
+
+.comunicados-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.comunicado-admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e2e7f0;
+  border-radius: 6px;
+  background: #f8f9fc;
+}
+
+.newsletter-admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.newsletter-admin-head h4 {
+  margin: 0;
+}
+
+.newsletter-admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.newsletter-admin-actions .button {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 11.5px;
+}
+
+@media (max-width: 760px) {
+  .secretaria-mode-bar--three,
+  .painel-comunicados-grid {
+    grid-template-columns: 1fr;
+  }
+}
