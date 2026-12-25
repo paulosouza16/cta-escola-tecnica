@@ -1,4 +1,4 @@
-﻿
+
 function getLocalDuplicateRegistry() {
   try {
     return JSON.parse(localStorage.getItem("cta_bolsao_inscricoes_v1") || "{}");
@@ -282,50 +282,109 @@ document.addEventListener("DOMContentLoaded", () => {
         errorCurso?.classList.add("icon-hidden");
       }
 
+      const enrollErrorEl = document.getElementById("enroll-error");
+      if (enrollErrorEl) {
+        enrollErrorEl.textContent = "";
+        enrollErrorEl.classList.add("icon-hidden");
+      }
+
       if (!valid) return;
 
       const submitBtnEnroll = enrollForm.querySelector("button[type='submit']");
       if (submitBtnEnroll) submitBtnEnroll.disabled = true;
 
+      let savedToDatabase = false;
       try {
         const firestoreConfig = window.CTA_SECRETARIA_CONFIG?.firebaseClientConfig;
-        if (firestoreConfig?.projectId && firestoreConfig?.apiKey && !firestoreConfig.apiKey.startsWith("[PREENCHER")) {
-          const docId = 'insc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-          const firestoreUrl = 'https://firestore.googleapis.com/v1/projects/' + firestoreConfig.projectId + '/databases/(default)/documents/inscricoes/' + docId + '?key=' + firestoreConfig.apiKey;
-          await fetch(firestoreUrl, {
-            method: "PATCH",
+        if (!firestoreConfig?.projectId || !firestoreConfig?.apiKey) {
+          throw new Error("Configuração de banco indisponível.");
+        }
+
+        const docId = "insc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const nowIso = new Date().toISOString();
+        const inscPayload = {
+          nome,
+          email: email.toLowerCase(),
+          telefone: telefone || "",
+          unidade: "Bangu",
+          curso,
+          segmento: segmento || "",
+          comoConheceu: comoConheceu || "",
+          criadoEm: nowIso,
+          status: "Pendente de Contato"
+        };
+
+        if (typeof window.firebase !== "undefined" && window.firebase.firestore) {
+          if (!window.firebase.apps.length) {
+            window.firebase.initializeApp(firestoreConfig);
+          }
+          await window.firebase.firestore().collection("inscricoes").doc(docId).set(inscPayload);
+          savedToDatabase = true;
+        } else {
+          const firestoreUrl =
+            "https://firestore.googleapis.com/v1/projects/" +
+            firestoreConfig.projectId +
+            "/databases/(default)/documents/inscricoes?documentId=" +
+            encodeURIComponent(docId) +
+            "&key=" +
+            encodeURIComponent(firestoreConfig.apiKey);
+          const resp = await fetch(firestoreUrl, {
+            method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               fields: {
-                nome: { stringValue: nome },
-                email: { stringValue: email.toLowerCase() },
-                telefone: { stringValue: telefone },
-                unidade: { stringValue: unidade },
-                curso: { stringValue: curso },
-                segmento: { stringValue: segmento || "" },
-                comoConheceu: { stringValue: comoConheceu || "" },
-                criadoEm: { stringValue: new Date().toISOString() },
-                status: { stringValue: "Pendente de Contato" }
+                nome: { stringValue: inscPayload.nome },
+                email: { stringValue: inscPayload.email },
+                telefone: { stringValue: inscPayload.telefone },
+                unidade: { stringValue: inscPayload.unidade },
+                curso: { stringValue: inscPayload.curso },
+                segmento: { stringValue: inscPayload.segmento },
+                comoConheceu: { stringValue: inscPayload.comoConheceu },
+                criadoEm: { stringValue: inscPayload.criadoEm },
+                status: { stringValue: inscPayload.status }
               }
             })
           });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          savedToDatabase = true;
         }
       } catch (fErr) {
-        console.warn("Firestore Inscrição sync:", fErr);
+        console.error("Erro ao gravar inscrição:", fErr);
       } finally {
         if (submitBtnEnroll) submitBtnEnroll.disabled = false;
       }
 
+      if (!savedToDatabase) {
+        if (enrollErrorEl) {
+          enrollErrorEl.textContent =
+            "Não foi possível registrar sua inscrição no momento. Verifique sua conexão e tente novamente ou fale diretamente pelo WhatsApp (21) 99436-8367.";
+          enrollErrorEl.classList.remove("icon-hidden");
+          enrollErrorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
       if (enrollSummary) {
-        enrollSummary.innerHTML = `
-          <div><strong>Nome:</strong> ${nome}</div>
-          <div><strong>E-mail:</strong> ${email}</div>
-          ${telefone ? `<div><strong>Telefone:</strong> ${telefone}</div>` : ""}
-          ${segmento ? `<div><strong>Segmento:</strong> ${segmento}</div>` : ""}
-          <div><strong>Unidade de interesse:</strong> ${unidade}</div>
-          <div><strong>Curso de interesse:</strong> ${curso}</div>
-          ${comoConheceu ? `<div><strong>Como nos conheceu:</strong> ${comoConheceu}</div>` : ""}
-        `;
+        enrollSummary.innerHTML = "";
+        const summaryItems = [
+          ["Nome", nome],
+          ["E-mail", email],
+          telefone ? ["Telefone", telefone] : null,
+          segmento ? ["Segmento", segmento] : null,
+          ["Unidade", "CTA – Unidade Bangu"],
+          ["Curso de interesse", curso],
+          comoConheceu ? ["Como nos conheceu", comoConheceu] : null
+        ].filter(Boolean);
+        summaryItems.forEach(([label, val]) => {
+          const row = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = `${label}: `;
+          row.appendChild(strong);
+          row.appendChild(document.createTextNode(val));
+          enrollSummary.appendChild(row);
+        });
       }
 
       const msgLines = [
@@ -1118,36 +1177,36 @@ document.addEventListener("DOMContentLoaded", () => {
         if (data.protocolo) protocolo = data.protocolo;
       }
 
-      // Envia diretamente para a coleção do Firebase Firestore (cta-escola-tecnica-rj)
-      try {
-        const firestoreConfig = window.CTA_SECRETARIA_CONFIG?.firebaseClientConfig;
-        if (firestoreConfig?.projectId && firestoreConfig?.apiKey && !firestoreConfig.apiKey.startsWith("[PREENCHER")) {
-          const docId = protocolo.replace(/[^a-zA-Z0-9_-]/g, "_");
-          const firestoreUrl = `https://firestore.googleapis.com/v1/projects/${firestoreConfig.projectId}/databases/(default)/documents/inscricoes_bolsao/${docId}?key=${firestoreConfig.apiKey}`;
-          await fetch(firestoreUrl, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              fields: {
-                protocolo: { stringValue: protocolo },
-                nome: { stringValue: payload.nome },
-                dataNascimento: { stringValue: payload.dataNascimento },
-                email: { stringValue: payload.email },
-                whatsapp: { stringValue: payload.whatsapp },
-                responsavelNome: { stringValue: payload.responsavel.nome || "" },
-                responsavelWhatsapp: { stringValue: payload.responsavel.whatsapp || "" },
-                unidade: { stringValue: payload.unidade },
-                curso: { stringValue: payload.curso },
-                escolaridade: { stringValue: payload.escolaridade },
-                edicaoBolsao: { stringValue: payload.edicaoBolsao },
-                enviadoEm: { stringValue: payload.enviadoEm },
-                consentimentoLgpd: { booleanValue: true }
-              }
-            })
-          });
-        }
-      } catch (fErr) {
-        console.warn("Firestore Bolsao auto-sync notice:", fErr);
+      // Grava inscrição do Bolsão no banco e exige confirmação real antes de exibir sucesso
+      const firestoreConfig = window.CTA_SECRETARIA_CONFIG?.firebaseClientConfig;
+      if (!firestoreConfig?.projectId || !firestoreConfig?.apiKey) {
+        throw new Error("Serviço de inscrições indisponível no momento.");
+      }
+      const docId = protocolo.replace(/[^a-zA-Z0-9_-]/g, "_");
+      const firestoreUrl = `https://firestore.googleapis.com/v1/projects/${firestoreConfig.projectId}/databases/(default)/documents/inscricoes_bolsao?documentId=${encodeURIComponent(docId)}&key=${encodeURIComponent(firestoreConfig.apiKey)}`;
+      const fsResp = await fetch(firestoreUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: {
+            protocolo: { stringValue: protocolo },
+            nome: { stringValue: payload.nome },
+            dataNascimento: { stringValue: payload.dataNascimento },
+            email: { stringValue: payload.email },
+            whatsapp: { stringValue: payload.whatsapp },
+            responsavelNome: { stringValue: payload.responsavel.nome || "" },
+            responsavelWhatsapp: { stringValue: payload.responsavel.whatsapp || "" },
+            unidade: { stringValue: payload.unidade },
+            curso: { stringValue: payload.curso },
+            escolaridade: { stringValue: payload.escolaridade },
+            edicaoBolsao: { stringValue: payload.edicaoBolsao },
+            enviadoEm: { stringValue: payload.enviadoEm },
+            consentimentoLgpd: { booleanValue: true }
+          }
+        })
+      });
+      if (!fsResp.ok) {
+        throw new Error("Não foi possível registrar sua inscrição no Bolsão no momento.");
       }
 
       saveLocalDuplicateRegistry(dedupeKey, {
@@ -1468,24 +1527,35 @@ document.addEventListener("DOMContentLoaded", () => {
           mediaWrap.appendChild(ph);
         }
 
-        const yearTag = document.createElement("span");
-        yearTag.className = "life-card__tag";
-        yearTag.textContent = ev.ano || "[PREENCHER: ano]";
-        mediaWrap.appendChild(yearTag);
+        const hasCleanText = (val) => Boolean(val && !String(val).trim().startsWith("[PREENCHER"));
+
+        if (hasCleanText(ev.ano)) {
+          const yearTag = document.createElement("span");
+          yearTag.className = "life-card__tag";
+          yearTag.textContent = ev.ano;
+          mediaWrap.appendChild(yearTag);
+        }
         mediaLink.appendChild(mediaWrap);
 
         const body = document.createElement("div");
         body.className = "life-card__body";
 
-        const metaSpan = document.createElement("span");
-        metaSpan.className = "life-card__meta";
-        metaSpan.textContent = ev.tipo || "[PREENCHER: tipo de evento]";
+        if (hasCleanText(ev.tipo)) {
+          const metaSpan = document.createElement("span");
+          metaSpan.className = "life-card__meta";
+          metaSpan.textContent = ev.tipo;
+          body.appendChild(metaSpan);
+        }
 
         const h3 = document.createElement("h3");
         h3.textContent = ev.titulo;
+        body.appendChild(h3);
 
-        const p = document.createElement("p");
-        p.textContent = ev.descricaoCurta || "[PREENCHER: descrição curta do evento]";
+        if (hasCleanText(ev.descricaoCurta)) {
+          const p = document.createElement("p");
+          p.textContent = ev.descricaoCurta;
+          body.appendChild(p);
+        }
 
         const cta = document.createElement("a");
         cta.href = `#${ev.id}`;
@@ -1493,9 +1563,6 @@ document.addEventListener("DOMContentLoaded", () => {
         cta.textContent =
           fotosCount > 0 ? `Abrir álbum (${fotosCount} fotos)` : "Em breve — Ver detalhes";
 
-        body.appendChild(metaSpan);
-        body.appendChild(h3);
-        body.appendChild(p);
         body.appendChild(cta);
 
         article.appendChild(mediaLink);
@@ -1515,14 +1582,33 @@ document.addEventListener("DOMContentLoaded", () => {
       currentAlbumEvent = ev;
       const fotos = Array.isArray(ev.fotos) ? ev.fotos : [];
 
+      const hasCleanVal = (val) => Boolean(val && !String(val).trim().startsWith("[PREENCHER"));
+
       if (detTitulo) detTitulo.textContent = ev.titulo;
-      if (detTipo) detTipo.textContent = ev.tipo || "[PREENCHER: tipo do evento]";
-      if (detAno) detAno.textContent = `Ano: ${ev.ano || "[PREENCHER: ano]"}`;
-      if (detData) detData.textContent = `Data: ${ev.data || "[PREENCHER: data do evento]"}`;
-      if (detLocal) detLocal.textContent = `Local: ${ev.local || "[PREENCHER: local do evento]"}`;
+      if (detTipo) {
+        detTipo.textContent = hasCleanVal(ev.tipo) ? ev.tipo : "";
+        detTipo.classList.toggle("icon-hidden", !hasCleanVal(ev.tipo));
+      }
+      if (detAno) {
+        detAno.textContent = hasCleanVal(ev.ano) ? `Ano: ${ev.ano}` : "";
+        detAno.classList.toggle("icon-hidden", !hasCleanVal(ev.ano));
+      }
+      if (detData) {
+        detData.textContent = hasCleanVal(ev.data) ? `Data: ${ev.data}` : "";
+        detData.classList.toggle("icon-hidden", !hasCleanVal(ev.data));
+      }
+      if (detLocal) {
+        detLocal.textContent = hasCleanVal(ev.local) ? `Local: ${ev.local}` : "";
+        detLocal.classList.toggle("icon-hidden", !hasCleanVal(ev.local));
+      }
       if (detDescricao) {
-        detDescricao.textContent =
-          ev.descricaoCompleta || ev.descricaoCurta || "[PREENCHER: descrição do evento]";
+        const descText = hasCleanVal(ev.descricaoCompleta)
+          ? ev.descricaoCompleta
+          : hasCleanVal(ev.descricaoCurta)
+          ? ev.descricaoCurta
+          : "";
+        detDescricao.textContent = descText;
+        detDescricao.classList.toggle("icon-hidden", !descText);
       }
       if (detContadorAlbum) {
         detContadorAlbum.textContent =
@@ -1563,7 +1649,9 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             const caption = document.createElement("figcaption");
-            caption.textContent = foto.legenda || `[PREENCHER: legenda da foto ${idx + 1}]`;
+            const cleanLegenda = hasCleanVal(foto.legenda) ? foto.legenda : "";
+            caption.textContent = cleanLegenda;
+            caption.classList.toggle("icon-hidden", !cleanLegenda);
 
             figure.appendChild(btn);
             figure.appendChild(caption);

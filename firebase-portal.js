@@ -985,14 +985,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================================================================
     function updateFileSlotUI(anexoId) {
       const input = document.getElementById(`sec-file-${anexoId}`);
-      const slot = document.getElementById(`sec-slot-${anexoId}`);
-      const statusEl = document.getElementById(`sec-file-status-${anexoId}`);
-      const errEl = document.getElementById(`sec-file-error-${anexoId}`);
+      const slot = document.querySelector(`[data-anexo-id="${anexoId}"]`);
+      const statusEl = document.getElementById(`sec-file-${anexoId}-status`);
+      const actionsEl = document.getElementById(`sec-file-${anexoId}-actions`);
+      const errEl = document.getElementById(`sec-file-${anexoId}-error`);
       if (!input || !statusEl) return;
 
       const file = input.files && input.files[0];
       if (!file) {
-        statusEl.textContent = "Nenhum arquivo selecionado.";
+        statusEl.innerHTML = '<span class="secretaria-file-status__empty">Nenhum arquivo selecionado</span>';
+        if (actionsEl) actionsEl.classList.add("icon-hidden");
         if (slot) slot.classList.remove("secretaria-upload-slot--filled");
         return;
       }
@@ -1004,26 +1006,45 @@ document.addEventListener("DOMContentLoaded", () => {
         input.value = "";
         statusEl.textContent = "Arquivo recusado: formato inválido.";
         if (errEl) errEl.textContent = "Formato não aceito. Envie apenas PDF, JPG ou PNG.";
+        if (actionsEl) actionsEl.classList.add("icon-hidden");
         if (slot) slot.classList.remove("secretaria-upload-slot--filled");
         return;
       }
 
       if (file.size > MAX_FILE_BYTES) {
         input.value = "";
-        statusEl.textContent = "Arquivo recusado: excede o limite de 5 MB.";
-        if (errEl) errEl.textContent = "Arquivo muito grande. O tamanho máximo por anexo é 5 MB.";
+        statusEl.textContent = "Arquivo recusado: arquivo muito grande.";
+        if (errEl) errEl.textContent = "Arquivo excede o limite aceito para envio.";
+        if (actionsEl) actionsEl.classList.add("icon-hidden");
         if (slot) slot.classList.remove("secretaria-upload-slot--filled");
         return;
       }
 
       if (errEl) errEl.textContent = "";
       statusEl.textContent = `Selecionado: ${file.name} (${formatFileSize(file.size)})`;
+      if (actionsEl) actionsEl.classList.remove("icon-hidden");
       if (slot) slot.classList.add("secretaria-upload-slot--filled");
     }
 
     anexoIds.forEach((id) => {
       const inp = document.getElementById(`sec-file-${id}`);
       if (inp) inp.addEventListener("change", () => updateFileSlotUI(id));
+    });
+
+    document.querySelectorAll(".secretaria-file-btn[data-action][data-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const action = btn.getAttribute("data-action");
+        const targetId = btn.getAttribute("data-target");
+        const inp = targetId ? document.getElementById(targetId) : null;
+        if (!inp) return;
+        const anexoId = targetId.replace(/^sec-file-/, "");
+        if (action === "replace") {
+          inp.click();
+        } else if (action === "remove") {
+          inp.value = "";
+          updateFileSlotUI(anexoId);
+        }
+      });
     });
 
     function syncTipoRequerimentoUI() {
@@ -1045,7 +1066,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!isMasc) {
         secFileReservista.value = "";
         updateFileSlotUI("certificado_reservista");
-        setFieldError(secFileReservista, "sec-file-error-certificado_reservista", "");
+        setFieldError(secFileReservista, "sec-file-certificado_reservista-error", "");
       }
       if (secAnexosCountTitle) {
         secAnexosCountTitle.textContent = isMasc
@@ -1136,7 +1157,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const inp = document.getElementById(`sec-file-${id}`);
           const file = inp && inp.files && inp.files[0];
           if (!file) {
-            markSec(inp, `sec-file-error-${id}`, "Anexo obrigatório não selecionado.");
+            markSec(inp, `sec-file-${id}-error`, "Anexo obrigatório não selecionado.");
           } else {
             const cfgItem = (secConfig.anexos || []).find((a) => a.id === id);
             filesToUpload.push({
@@ -1603,6 +1624,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyNewsletterBtn = document.getElementById("painel-copy-newsletter-btn");
     const exportNewsletterBtn = document.getElementById("painel-export-newsletter-btn");
 
+    const dbInscricoesCount = document.getElementById("db-inscricoes-count");
+    const dbInscricoesList = document.getElementById("db-inscricoes-list");
+    const exportInscricoesBtn = document.getElementById("painel-export-inscricoes-btn");
+
     const dbAlunosCount = document.getElementById("db-alunos-count");
     const dbAlunosList = document.getElementById("db-alunos-list");
     const dbBolsaoCount = document.getElementById("db-bolsao-count");
@@ -1612,6 +1637,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let staffUser = null;
     let staffProfile = null;
     let staffReqs = [];
+    let staffInscricoes = [];
     let staffAlunos = [];
     let staffBolsao = [];
     let staffComunicados = [];
@@ -1623,6 +1649,7 @@ document.addEventListener("DOMContentLoaded", () => {
       staffUser = null;
       staffProfile = null;
       staffReqs = [];
+      staffInscricoes = [];
       staffAlunos = [];
       staffBolsao = [];
       staffComunicados = [];
@@ -1643,6 +1670,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (comCountEl) comCountEl.textContent = "0";
       if (newsletterListEl) newsletterListEl.innerHTML = "";
       if (newsletterCountEl) newsletterCountEl.textContent = "0";
+      if (dbInscricoesList) dbInscricoesList.innerHTML = "";
+      if (dbInscricoesCount) dbInscricoesCount.textContent = "0";
       if (dbAlunosList) dbAlunosList.innerHTML = "";
       if (dbAlunosCount) dbAlunosCount.textContent = "0";
       if (dbBolsaoList) dbBolsaoList.innerHTML = "";
@@ -2034,6 +2063,23 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderStaffDatabaseTables() {
       if (!isVerifiedStaff) return;
 
+      if (dbInscricoesCount) dbInscricoesCount.textContent = String(staffInscricoes.length);
+      if (dbInscricoesList) {
+        dbInscricoesList.innerHTML = "";
+        if (staffInscricoes.length === 0) {
+          dbInscricoesList.textContent = "Nenhuma pré-inscrição recebida pelo site ainda.";
+        } else {
+          staffInscricoes.forEach((ins) => {
+            const row = document.createElement("div");
+            const dataTxt = formatDateBR(ins.criadoEm);
+            const segTxt = ins.segmento ? ` · ${ins.segmento}` : "";
+            const telTxt = ins.telefone ? ` · ${ins.telefone}` : "";
+            row.textContent = `${dataTxt} · ${ins.nome || "—"} · ${ins.email || "—"}${telTxt} · ${ins.unidade || "Bangu"} · ${ins.curso || "—"}${segTxt}`;
+            dbInscricoesList.appendChild(row);
+          });
+        }
+      }
+
       if (dbAlunosCount) dbAlunosCount.textContent = String(staffAlunos.length);
       if (dbAlunosList) {
         dbAlunosList.innerHTML = "";
@@ -2066,8 +2112,9 @@ document.addEventListener("DOMContentLoaded", () => {
     async function loadAllStaffData() {
       if (!isVerifiedStaff) return;
       try {
-        const [reqSnap, alunosSnap, bolsaoSnap, comSnap] = await Promise.all([
+        const [reqSnap, inscSnap, alunosSnap, bolsaoSnap, comSnap] = await Promise.all([
           db.collection("requerimentos").get(),
+          db.collection("inscricoes").get(),
           db.collection("usuarios_alunos").get(),
           db.collection("inscricoes_bolsao").get(),
           db.collection("comunicados").orderBy("criadoEm", "desc").limit(100).get()
@@ -2075,6 +2122,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         staffReqs = reqSnap.docs
           .map((d) => ({ protocolo: d.id, ...d.data() }))
+          .sort((a, b) => String(b.criadoEm || "").localeCompare(String(a.criadoEm || "")));
+
+        staffInscricoes = inscSnap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
           .sort((a, b) => String(b.criadoEm || "").localeCompare(String(a.criadoEm || "")));
 
         staffAlunos = alunosSnap.docs
@@ -2219,6 +2270,43 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    if (exportInscricoesBtn) {
+      exportInscricoesBtn.addEventListener("click", () => {
+        if (!isVerifiedStaff) return;
+        const header = [
+          "Data_Hora",
+          "Nome",
+          "Email",
+          "Telefone",
+          "Unidade",
+          "Curso",
+          "Segmento",
+          "Como_Conheceu",
+          "Status"
+        ];
+        const rows = staffInscricoes.map((i) =>
+          [
+            i.criadoEm,
+            i.nome,
+            i.email,
+            i.telefone,
+            i.unidade,
+            i.curso,
+            i.segmento,
+            i.comoConheceu,
+            i.status
+          ]
+            .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
+            .join(";")
+        );
+        downloadFile(
+          `cta_inscricoes_site_${new Date().toISOString().slice(0, 10)}.csv`,
+          `\uFEFF${header.join(";")}\n${rows.join("\n")}`,
+          "text/csv;charset=utf-8;"
+        );
+      });
+    }
+
     // Exportações gerais do painel (estritamente bloqueadas sem autenticação)
     if (exportCsvBtn) {
       exportCsvBtn.addEventListener("click", () => {
@@ -2266,6 +2354,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!isVerifiedStaff) return;
         const payload = {
           exportadoEm: new Date().toISOString(),
+          inscricoesSite: staffInscricoes,
           requerimentosSecretaria: staffReqs,
           alunosCadastrados: staffAlunos.map((a) => ({
             nome: a.nome,

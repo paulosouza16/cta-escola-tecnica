@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261225" />
+    <link rel="stylesheet" href="styles.css?v=20261225_3" />
     <title>Faça já sua inscrição! — CTA Escola Técnica</title>
   </head>
   <body>
@@ -110,7 +110,7 @@
                 </span>
                 <h3>Recebemos os seus dados!</h3>
                 <p>
-                  Sua solicitação de inscrição foi preparada com sucesso. Para atendimento imediato pela secretaria da Unidade Bangu, confirme o envio direto pelo WhatsApp ou e-mail abaixo:
+                  Sua inscrição foi registrada no sistema da Unidade Bangu. Se desejar agilizar o atendimento, você também pode enviar o resumo pelo WhatsApp ou e-mail abaixo:
                 </p>
                 <div id="enroll-summary" class="enroll-summary"></div>
                 <div class="enroll-success__actions">
@@ -132,6 +132,13 @@
                   </button>
                 </div>
               </div>
+
+              <div
+                id="enroll-error"
+                class="bolsao-alert bolsao-alert--error icon-hidden"
+                role="alert"
+                aria-live="assertive"
+              ></div>
 
               <form id="enroll-form" class="enroll-form" novalidate>
                 <div class="form-field">
@@ -352,6 +359,7 @@
             <a href="sobre-o-cta.html">Sobre o CTA</a>
             <a href="index.html#comunidade">Comunidade</a>
             <a href="index.html#unidades">Unidade</a>
+            <a href="politica-de-privacidade.html">Política de Privacidade</a>
             <a href="inscricao.html">
               Faça sua inscrição
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
@@ -395,8 +403,10 @@
       </a>
     </div>
 
-    <script src="secretaria-config.js?v=20261225"></script>
-    <script src="script.js?v=20261225"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="secretaria-config.js?v=20261225_3"></script>
+    <script src="script.js?v=20261225_3"></script>
   </body>
 </html>
 

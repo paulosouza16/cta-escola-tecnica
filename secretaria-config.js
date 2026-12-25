@@ -10,16 +10,9 @@
  * 4) Os placeholders institucionais pendentes de preenchimento.
  */
 window.CTA_SECRETARIA_CONFIG = {
-  // Endpoints das Cloud Functions do Firebase (substituir após o deploy)
-  endpoints: {
-    criarRequerimento: "[PREENCHER: URL da Cloud Function criarRequerimentoSecretaria no Firebase]",
-    consultarProtocolo: "[PREENCHER: URL da Cloud Function consultarProtocoloSecretaria no Firebase]",
-    listarRequerimentos: "[PREENCHER: URL da Cloud Function listarRequerimentosSecretaria no Firebase]",
-    atualizarStatus: "[PREENCHER: URL da Cloud Function atualizarStatusRequerimento no Firebase]",
-    gerarLinkAnexo: "[PREENCHER: URL da Cloud Function gerarLinkTemporarioAnexo no Firebase]"
-  },
+  endpoints: {},
 
-  // Configuração pública do Firebase Web SDK (usada no Painel e nos serviços da Secretaria)
+  // Configuração pública do cliente web
   firebaseClientConfig: {
     apiKey: "AIzaSyD6cNGS3c-lDiAFtVeYs7o6Qh28K1JGcpQ",
     authDomain: "cta-escola-tecnica-rj.firebaseapp.com",
@@ -29,19 +22,19 @@ window.CTA_SECRETARIA_CONFIG = {
     appId: "1:821562950822:web:cd79c331419e4eca356067"
   },
 
-  // Textos e parâmetros institucionais com placeholders visíveis (Regra 1)
+  // Parâmetros institucionais (campos vazios ficam ocultos até confirmação pela escola)
   institucional: {
-    emailSecretaria: "[PREENCHER: e-mail da secretaria]",
-    prazoEmissaoTexto: "[PREENCHER: prazo de análise e emissão dos documentos]",
-    prazoRetencaoDados: "[PREENCHER: definir com a escola]",
-    urlPoliticaPrivacidade: "[PREENCHER: URL da Política de Privacidade]",
-    horarioAtendimentoSecretaria: "[PREENCHER: horário de atendimento presencial da secretaria]"
+    emailSecretaria: "",
+    prazoEmissaoTexto: "",
+    prazoRetencaoDados: "",
+    urlPoliticaPrivacidade: "politica-de-privacidade.html",
+    horarioAtendimentoSecretaria: ""
   },
 
   // Regras de Upload de Anexos
   upload: {
-    limiteTamanhoTexto: "[PREENCHER: ex. 5 MB]",
-    limiteTamanhoBytes: 5 * 1024 * 1024, // 5 MB padrão técnico até confirmação final
+    limiteTamanhoTexto: "",
+    limiteTamanhoBytes: 5 * 1024 * 1024,
     extensoesPermitidas: [".pdf", ".jpg", ".jpeg", ".png"],
     mimeTypesPermitidos: ["application/pdf", "image/jpeg", "image/png"],
     formatosLegiveis: "PDF, JPG ou PNG"

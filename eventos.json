@@ -1,22 +1,22 @@
 {
-  "instrucoes": "Para adicionar um novo evento, coloque as fotos otimizadas em eventos/<slug>/ e adicione um novo objeto na lista 'eventos' abaixo, sem precisar editar HTML ou JS.",
+  "instrucoes": "Para adicionar um novo evento, coloque as fotos otimizadas em eventos/<slug>/ e adicione um novo objeto na lista 'eventos' abaixo.",
   "eventos": [
     {
       "id": "projetech",
       "titulo": "PROJETECH",
-      "tipo": "[PREENCHER: tipo/categoria do evento PROJETECH — ex.: Mostra Tecnológica]",
-      "ano": "[PREENCHER: ano do PROJETECH]",
-      "data": "[PREENCHER: data do PROJETECH]",
-      "local": "[PREENCHER: local/unidade do PROJETECH]",
-      "descricaoCurta": "[PREENCHER: descrição curta do PROJETECH]",
-      "descricaoCompleta": "[PREENCHER: descrição completa do PROJETECH, objetivos pedagógicos, cursos participantes e projetos apresentados pelos alunos.]",
+      "tipo": "Mostra Tecnológica",
+      "ano": "",
+      "data": "",
+      "local": "CTA – Unidade Bangu",
+      "descricaoCurta": "Exposição de protótipos, projetos aplicados e soluções criadas pelas turmas de Eletrotécnica, Enfermagem e Informática.",
+      "descricaoCompleta": "Exposição de protótipos, projetos aplicados e soluções desenvolvidas pelas turmas de Eletrotécnica, Enfermagem e Informática do CTA Escola Técnica.",
       "capa": {
         "src": "hero-slide-2.jpg",
         "webpSrcset": "",
         "avifSrcset": "",
         "width": 1200,
         "height": 800,
-        "alt": "[PREENCHER: texto alternativo da foto de capa do PROJETECH]"
+        "alt": "Estudantes apresentando projetos na mostra tecnológica PROJETECH do CTA"
       },
       "fotos": [
         {
@@ -28,8 +28,8 @@
           "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
           "width": 1200,
           "height": 800,
-          "legenda": "[PREENCHER: legenda da foto 1 do PROJETECH]",
-          "alt": "[PREENCHER: texto alternativo da foto 1 do PROJETECH]"
+          "legenda": "",
+          "alt": "Registro do PROJETECH no CTA Escola Técnica"
         },
         {
           "id": "projetech-02",
@@ -40,8 +40,8 @@
           "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
           "width": 1200,
           "height": 800,
-          "legenda": "[PREENCHER: legenda da foto 2 do PROJETECH]",
-          "alt": "[PREENCHER: texto alternativo da foto 2 do PROJETECH]"
+          "legenda": "",
+          "alt": "Alunos em atividade prática no PROJETECH do CTA"
         },
         {
           "id": "projetech-03",
@@ -52,27 +52,27 @@
           "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
           "width": 1200,
           "height": 800,
-          "legenda": "[PREENCHER: legenda da foto 3 do PROJETECH]",
-          "alt": "[PREENCHER: texto alternativo da foto 3 do PROJETECH]"
+          "legenda": "",
+          "alt": "Apresentação de projetos tecnológicos no CTA"
         }
       ]
     },
     {
       "id": "olimptech",
       "titulo": "OLIMPTECH",
-      "tipo": "[PREENCHER: tipo/categoria do evento OLIMPTECH — ex.: Olimpíada / Competição Acadêmica]",
-      "ano": "[PREENCHER: ano do OLIMPTECH]",
-      "data": "[PREENCHER: data do OLIMPTECH]",
-      "local": "[PREENCHER: local/unidade do OLIMPTECH]",
-      "descricaoCurta": "[PREENCHER: descrição curta do OLIMPTECH]",
-      "descricaoCompleta": "[PREENCHER: descrição completa do OLIMPTECH, desafios técnicos, integração entre turmas e premiações.]",
+      "tipo": "Olimpíada Acadêmica",
+      "ano": "",
+      "data": "",
+      "local": "CTA – Unidade Bangu",
+      "descricaoCurta": "Desafios técnicos, trabalho em equipe e integração entre turmas com premiação para os destaques acadêmicos do CTA.",
+      "descricaoCompleta": "Desafios técnicos, trabalho em equipe e integração entre turmas dos cursos técnicos do CTA Escola Técnica.",
       "capa": {
         "src": "hero-slide-1.jpg",
         "webpSrcset": "",
         "avifSrcset": "",
         "width": 1200,
         "height": 800,
-        "alt": "[PREENCHER: texto alternativo da foto de capa do OLIMPTECH]"
+        "alt": "Alunos participando de desafios práticos na OLIMPTECH do CTA"
       },
       "fotos": [
         {
@@ -84,8 +84,8 @@
           "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
           "width": 1200,
           "height": 800,
-          "legenda": "[PREENCHER: legenda da foto 1 do OLIMPTECH]",
-          "alt": "[PREENCHER: texto alternativo da foto 1 do OLIMPTECH]"
+          "legenda": "",
+          "alt": "Registro da OLIMPTECH no CTA Escola Técnica"
         },
         {
           "id": "olimptech-02",
@@ -96,30 +96,29 @@
           "sizes": "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
           "width": 1200,
           "height": 800,
-          "legenda": "[PREENCHER: legenda da foto 2 do OLIMPTECH]",
-          "alt": "[PREENCHER: texto alternativo da foto 2 do OLIMPTECH]"
+          "legenda": "",
+          "alt": "Integração de estudantes na OLIMPTECH do CTA"
         }
       ]
     },
     {
       "id": "cerimonia-do-jaleco",
       "titulo": "CERIMÔNIA DO JALECO",
-      "tipo": "[PREENCHER: tipo/categoria do evento Cerimônia do Jaleco — ex.: Solenidade da Saúde]",
-      "ano": "[PREENCHER: ano da Cerimônia do Jaleco]",
-      "data": "[PREENCHER: data da Cerimônia do Jaleco]",
-      "local": "[PREENCHER: local/unidade da Cerimônia do Jaleco]",
-      "descricaoCurta": "[PREENCHER: descrição curta da Cerimônia do Jaleco]",
-      "descricaoCompleta": "[PREENCHER: descrição completa da Cerimônia do Jaleco, simbolismo ético e acolhimento dos novos estudantes de Enfermagem.]",
+      "tipo": "Solenidade da Saúde",
+      "ano": "",
+      "data": "",
+      "local": "CTA – Unidade Bangu",
+      "descricaoCurta": "Celebração simbólica de acolhimento, ética profissional e compromisso com o cuidado para os estudantes de Enfermagem.",
+      "descricaoCompleta": "Celebração simbólica de acolhimento, ética profissional e compromisso com o cuidado para os estudantes do curso Técnico em Enfermagem.",
       "capa": {
         "src": "",
         "webpSrcset": "",
         "avifSrcset": "",
         "width": 1200,
         "height": 800,
-        "alt": "[PREENCHER: texto alternativo da foto de capa da Cerimônia do Jaleco]"
+        "alt": "Cerimônia do Jaleco do CTA Escola Técnica"
       },
       "fotos": []
     }
   ]
 }
-
