@@ -1550,7 +1550,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     auth.onAuthStateChanged(async (user) => {
       if (isRegisteringStudent) return;
-      if (!user) {
+      if (!user || user.isAnonymous) {
         showLoggedOutStudentUI();
         return;
       }
@@ -1619,6 +1619,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const comCountEl = document.getElementById("painel-comunicados-count");
     const comAdminList = document.getElementById("painel-comunicados-list");
 
+    const comuForm = document.getElementById("painel-comunidade-form");
+    const comuTituloInput = document.getElementById("comu-titulo");
+    const comuCategoriaSel = document.getElementById("comu-categoria");
+    const comuResumoInput = document.getElementById("comu-resumo");
+    const comuConteudoInput = document.getElementById("comu-conteudo");
+    const comuFotoInput = document.getElementById("comu-foto");
+    const comuFotoPreviewWrap = document.getElementById("comu-foto-preview-wrap");
+    const comuFotoPreviewImg = document.getElementById("comu-foto-preview");
+    const comuFotoClearBtn = document.getElementById("comu-foto-clear");
+    const comuFixadoInput = document.getElementById("comu-fixado");
+    const comuSubmitBtn = document.getElementById("painel-publicar-comunidade-btn");
+    const comuFeedback = document.getElementById("painel-comunidade-feedback");
+    const comuCountEl = document.getElementById("painel-comunidade-count");
+    const comuAdminList = document.getElementById("painel-comunidade-list");
+
     const newsletterCountEl = document.getElementById("db-newsletter-count");
     const newsletterListEl = document.getElementById("db-newsletter-list");
     const copyNewsletterBtn = document.getElementById("painel-copy-newsletter-btn");
@@ -1644,6 +1659,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let staffAlunos = [];
     let staffBolsao = [];
     let staffComunicados = [];
+    let staffComunidadePosts = [];
     let selectedProtocol = "";
     let inactivityTimer = null;
 
@@ -1656,6 +1672,7 @@ document.addEventListener("DOMContentLoaded", () => {
       staffAlunos = [];
       staffBolsao = [];
       staffComunicados = [];
+      staffComunidadePosts = [];
       selectedProtocol = "";
 
       if (inactivityTimer) {
@@ -1671,6 +1688,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (detalheEmpty) detalheEmpty.classList.remove("icon-hidden");
       if (comAdminList) comAdminList.innerHTML = "";
       if (comCountEl) comCountEl.textContent = "0";
+      if (comuAdminList) comuAdminList.innerHTML = "";
+      if (comuCountEl) comuCountEl.textContent = "0";
       if (newsletterListEl) newsletterListEl.innerHTML = "";
       if (newsletterCountEl) newsletterCountEl.textContent = "0";
       if (dbInscricoesList) dbInscricoesList.innerHTML = "";
@@ -2229,15 +2248,206 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    function renderStaffComunidadeList() {
+      if (!isVerifiedStaff) return;
+      if (comuCountEl) comuCountEl.textContent = String(staffComunidadePosts.length);
+      if (!comuAdminList) return;
+      comuAdminList.innerHTML = "";
+
+      if (staffComunidadePosts.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "form-hint";
+        empty.textContent = "Nenhuma notícia publicada na Comunidade ainda.";
+        comuAdminList.appendChild(empty);
+        return;
+      }
+
+      staffComunidadePosts.forEach((post) => {
+        const row = document.createElement("div");
+        row.className = "comunicado-admin-item";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = `${post.fixado ? "★ " : ""}${post.titulo || "Notícia"}`;
+        const meta = document.createElement("div");
+        meta.className = "form-hint";
+        const likes = Math.max(0, Number(post.curtidasCount) || 0);
+        const fotoTag = post.fotoUrl ? " · com foto" : "";
+        meta.textContent = `${post.categoria || "Notícias da Escola"} · ${formatDateBR(post.criadoEm)} · ♥ ${likes} curtida${likes === 1 ? "" : "s"}${fotoTag}`;
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "inscricao-admin-item__actions";
+
+        const viewLink = document.createElement("a");
+        viewLink.className = "button button--ghost-navy";
+        viewLink.href = `comunidade.html#post-${encodeURIComponent(post.id)}`;
+        viewLink.target = "_blank";
+        viewLink.rel = "noopener noreferrer";
+        viewLink.textContent = "Ver";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "button button--ghost-navy";
+        delBtn.textContent = "Excluir";
+        delBtn.addEventListener("click", async () => {
+          if (!isVerifiedStaff) return;
+          if (!window.confirm(`Deseja excluir a notícia "${post.titulo || ""}" da Comunidade?`)) return;
+          delBtn.disabled = true;
+          try {
+            if (post.fotoPath) {
+              try {
+                await storage.ref(post.fotoPath).delete();
+              } catch {
+                // ignora se a foto já tiver sido removida
+              }
+            }
+            await db.collection("comunidade_posts").doc(post.id).delete();
+            staffComunidadePosts = staffComunidadePosts.filter((p) => p.id !== post.id);
+            renderStaffComunidadeList();
+            showAlert(comuFeedback, "Notícia excluída da Comunidade.", "success");
+          } catch (err) {
+            console.error("Erro ao excluir notícia da Comunidade:", err);
+            showAlert(comuFeedback, "Não foi possível excluir a notícia.", "error");
+            delBtn.disabled = false;
+          }
+        });
+
+        actions.appendChild(viewLink);
+        actions.appendChild(delBtn);
+        row.appendChild(info);
+        row.appendChild(actions);
+        comuAdminList.appendChild(row);
+      });
+    }
+
+    if (comuFotoInput && comuFotoPreviewWrap && comuFotoPreviewImg) {
+      comuFotoInput.addEventListener("change", () => {
+        const file = comuFotoInput.files && comuFotoInput.files[0];
+        if (!file) {
+          comuFotoPreviewWrap.classList.add("icon-hidden");
+          comuFotoPreviewImg.src = "";
+          return;
+        }
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (!allowedTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+          showAlert(comuFeedback, "Escolha uma imagem JPG, PNG ou WebP com até 5 MB.", "error");
+          comuFotoInput.value = "";
+          comuFotoPreviewWrap.classList.add("icon-hidden");
+          comuFotoPreviewImg.src = "";
+          return;
+        }
+        hideAlert(comuFeedback);
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          comuFotoPreviewImg.src = String(ev.target?.result || "");
+          comuFotoPreviewWrap.classList.remove("icon-hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (comuFotoClearBtn && comuFotoInput && comuFotoPreviewWrap && comuFotoPreviewImg) {
+      comuFotoClearBtn.addEventListener("click", () => {
+        comuFotoInput.value = "";
+        comuFotoPreviewImg.src = "";
+        comuFotoPreviewWrap.classList.add("icon-hidden");
+      });
+    }
+
+    if (comuForm) {
+      comuForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!isVerifiedStaff) return;
+        hideAlert(comuFeedback);
+
+        const titulo = comuTituloInput ? comuTituloInput.value.trim() : "";
+        const categoria = comuCategoriaSel ? comuCategoriaSel.value : "Notícias da Escola";
+        const resumo = comuResumoInput ? comuResumoInput.value.trim() : "";
+        const conteudo = comuConteudoInput ? comuConteudoInput.value.trim() : "";
+        const fixado = Boolean(comuFixadoInput && comuFixadoInput.checked);
+        const fotoFile = comuFotoInput && comuFotoInput.files ? comuFotoInput.files[0] : null;
+
+        if (titulo.length < 3 || conteudo.length < 5) {
+          showAlert(comuFeedback, "Preencha o título e o texto completo da notícia.", "error");
+          return;
+        }
+
+        if (fotoFile) {
+          const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+          if (!allowedTypes.includes(fotoFile.type) || fotoFile.size > 5 * 1024 * 1024) {
+            showAlert(comuFeedback, "A foto deve estar em JPG, PNG ou WebP e ter no máximo 5 MB.", "error");
+            return;
+          }
+        }
+
+        if (comuSubmitBtn) comuSubmitBtn.disabled = true;
+        try {
+          const postId = "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+          let fotoUrl = "";
+          let fotoPath = "";
+
+          if (fotoFile) {
+            const safeName = sanitizeFileName(fotoFile.name || "foto.jpg");
+            fotoPath = `comunidade/${postId}/${safeName}`;
+            const uploadSnap = await storage.ref(fotoPath).put(fotoFile, {
+              contentType: fotoFile.type
+            });
+            fotoUrl = await uploadSnap.ref.getDownloadURL();
+          }
+
+          const nowIso = new Date().toISOString();
+          const payload = {
+            titulo,
+            resumo,
+            conteudo,
+            categoria,
+            fotoUrl,
+            fotoPath,
+            fixado,
+            curtidasCount: 0,
+            criadoEm: nowIso,
+            autorNome: staffProfile?.nome || "CTA Escola Técnica"
+          };
+
+          await db.collection("comunidade_posts").doc(postId).set(payload);
+          staffComunidadePosts.unshift({ id: postId, ...payload });
+          renderStaffComunidadeList();
+
+          comuForm.reset();
+          if (comuFotoPreviewWrap && comuFotoPreviewImg) {
+            comuFotoPreviewImg.src = "";
+            comuFotoPreviewWrap.classList.add("icon-hidden");
+          }
+          showAlert(
+            comuFeedback,
+            "Notícia publicada com sucesso! Ela já está visível para pais e alunos na página Comunidade e na Home.",
+            "success"
+          );
+        } catch (err) {
+          console.error("Erro ao publicar notícia da Comunidade:", err);
+          showAlert(
+            comuFeedback,
+            "Não foi possível publicar a notícia agora. Verifique se as regras do Firestore e Storage foram atualizadas.",
+            "error"
+          );
+        } finally {
+          if (comuSubmitBtn) comuSubmitBtn.disabled = false;
+        }
+      });
+    }
+
     async function loadAllStaffData() {
       if (!isVerifiedStaff) return;
       try {
-        const [reqSnap, inscSnap, alunosSnap, bolsaoSnap, comSnap] = await Promise.all([
+        const [reqSnap, inscSnap, alunosSnap, bolsaoSnap, comSnap, comuSnap] = await Promise.all([
           db.collection("requerimentos").get(),
           db.collection("inscricoes").get(),
           db.collection("usuarios_alunos").get(),
           db.collection("inscricoes_bolsao").get(),
-          db.collection("comunicados").orderBy("criadoEm", "desc").limit(100).get()
+          db.collection("comunicados").orderBy("criadoEm", "desc").limit(100).get(),
+          db.collection("comunidade_posts").orderBy("criadoEm", "desc").limit(100).get()
         ]);
 
         staffReqs = reqSnap.docs
@@ -2257,9 +2467,11 @@ document.addEventListener("DOMContentLoaded", () => {
           .sort((a, b) => String(b.enviadoEm || b.createdAt || "").localeCompare(String(a.enviadoEm || a.createdAt || "")));
 
         staffComunicados = comSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        staffComunidadePosts = comuSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
 
         renderStaffReqsList();
         renderStaffComunicadosAndNewsletter();
+        renderStaffComunidadeList();
         renderStaffDatabaseTables();
       } catch (err) {
         console.error("Erro ao carregar dados do painel:", err);
@@ -2486,6 +2698,7 @@ document.addEventListener("DOMContentLoaded", () => {
             newsletterOptIn: a.newsletterOptIn !== false
           })),
           comunicadosPublicados: staffComunicados,
+          noticiasComunidade: staffComunidadePosts,
           inscricoesBolsaoHistorico: staffBolsao
         };
         downloadFile(
@@ -2522,7 +2735,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearStaffMemoryAndUI();
 
     auth.onAuthStateChanged(async (user) => {
-      if (!user) {
+      if (!user || user.isAnonymous) {
         clearStaffMemoryAndUI();
         return;
       }

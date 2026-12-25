@@ -24,6 +24,16 @@ service firebase.storage {
       allow update, delete: if isStaff();
     }
 
+    // Fotos públicas das notícias da Comunidade (leitura aberta para pais/alunos; envio exclusivo da equipe)
+    match /comunidade/{postId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isStaff()
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/jpeg|image/png|image/webp');
+      allow delete: if isStaff();
+    }
+
     // Bloqueio padrão para qualquer outro caminho no Storage
     match /{allPaths=**} {
       allow read, write: if false;

@@ -100,26 +100,6 @@
           "alt": "Integração de estudantes na OLIMPTECH do CTA"
         }
       ]
-    },
-    {
-      "id": "cerimonia-do-jaleco",
-      "oculto": true,
-      "titulo": "CERIMÔNIA DO JALECO",
-      "tipo": "Solenidade da Saúde",
-      "ano": "",
-      "data": "",
-      "local": "CTA – Unidade Bangu",
-      "descricaoCurta": "Celebração simbólica de acolhimento, ética profissional e compromisso com o cuidado para os estudantes de Enfermagem.",
-      "descricaoCompleta": "Celebração simbólica de acolhimento, ética profissional e compromisso com o cuidado para os estudantes do curso Técnico em Enfermagem.",
-      "capa": {
-        "src": "",
-        "webpSrcset": "",
-        "avifSrcset": "",
-        "width": 1200,
-        "height": 800,
-        "alt": "Cerimônia do Jaleco do CTA Escola Técnica"
-      },
-      "fotos": []
     }
   ]
 }

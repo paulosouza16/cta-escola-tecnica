@@ -7236,3 +7236,283 @@ textarea:focus-visible {
     flex: 1;
   }
 }
+
+/* ==========================================================================
+   Comunidade CTA — Notícias Públicas para Pais e Alunos + Curtidas
+   ========================================================================== */
+.comunidade-page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.comunidade-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.comunidade-toolbar h2 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  color: var(--navy);
+}
+
+.comunidade-toolbar p {
+  margin: 0;
+  font-size: 14px;
+  color: #4a576d;
+}
+
+.comunidade-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.comunidade-post-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e7f0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(13, 33, 61, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.comunidade-post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(13, 33, 61, 0.09);
+}
+
+.comunidade-post-card--highlight {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 216, 0, 0.35);
+}
+
+.comunidade-post-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0d213d;
+  overflow: hidden;
+}
+
+.comunidade-post-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.comunidade-post-card__pin {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.comunidade-post-card__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.comunidade-post-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.comunidade-post-card__cat {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: rgba(255, 216, 0, 0.25);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.comunidade-post-card__pin-inline {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--navy-deep);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.comunidade-post-card__date {
+  margin-left: auto;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.comunidade-post-card h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.comunidade-post-card__summary {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.comunidade-post-card__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4a576d;
+  white-space: pre-line;
+  flex: 1;
+}
+
+.comunidade-post-card__footer {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #eef1f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.comunidade-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #d5dce8;
+  background: #f8f9fc;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.comunidade-like-btn:hover:not(:disabled) {
+  border-color: #e11d48;
+  color: #be123c;
+  background: #fff1f2;
+}
+
+.comunidade-like-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.comunidade-like-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.comunidade-like-btn--active {
+  background: #fff1f2;
+  border-color: #e11d48;
+  color: #be123c;
+}
+
+.comunidade-like-btn--active svg {
+  fill: #e11d48;
+  stroke: #e11d48;
+}
+
+.comunidade-like-btn__count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(13, 33, 61, 0.08);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.comunidade-like-btn--active .comunidade-like-btn__count {
+  background: rgba(225, 29, 72, 0.14);
+  color: #9f1239;
+}
+
+.comunidade-post-card__more {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.comunidade-empty-card {
+  grid-column: 1 / -1;
+  padding: 40px 28px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+.comunidade-empty-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+}
+
+.comunidade-empty-card p {
+  margin: 0 auto;
+  max-width: 560px;
+  color: #4a576d;
+}
+
+.comunidade-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.comunidade-foto-preview {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.comunidade-foto-preview img {
+  width: 140px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #d5dce8;
+}
+
+.painel-comunidade-list-wrap {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e7f0;
+}
+
+.painel-comunidade-list-wrap h4 {
+  margin: 0 0 10px;
+}
+
+@media (max-width: 960px) {
+  .comunidade-feed-grid {
+    grid-template-columns: 1fr;
+  }
+}

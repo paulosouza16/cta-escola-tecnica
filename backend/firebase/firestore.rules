@@ -172,6 +172,42 @@ service cloud.firestore {
         && isValidOptionalString(data, 'autorNome', 0, 120);
     }
 
+    function isValidComunidadePost(data) {
+      let allowedKeys = [
+        'titulo', 'resumo', 'conteudo', 'categoria', 'fotoUrl', 'fotoPath',
+        'fixado', 'curtidasCount', 'criadoEm', 'atualizadoEm', 'autorNome'
+      ];
+      return data.keys().hasOnly(allowedKeys)
+        && data.keys().hasAll(['titulo', 'conteudo', 'curtidasCount', 'criadoEm'])
+        && data.titulo is string && data.titulo.size() >= 3 && data.titulo.size() <= 160
+        && data.conteudo is string && data.conteudo.size() >= 5 && data.conteudo.size() <= 5000
+        && data.curtidasCount is int && data.curtidasCount >= 0
+        && isValidOptionalString(data, 'resumo', 0, 300)
+        && isValidOptionalString(data, 'categoria', 0, 60)
+        && isValidOptionalString(data, 'fotoUrl', 0, 1000)
+        && isValidOptionalString(data, 'fotoPath', 0, 300)
+        && (!('fixado' in data) || data.fixado is bool)
+        && data.criadoEm is string && data.criadoEm.size() <= 50
+        && isValidOptionalString(data, 'atualizadoEm', 0, 50)
+        && isValidOptionalString(data, 'autorNome', 0, 120);
+    }
+
+    function isValidComunidadeLikeDelta(postId) {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let likePath = /databases/$(database)/documents/comunidade_posts/$(postId)/curtidas/$(request.auth.uid);
+      let isLike = request.resource.data.curtidasCount == resource.data.curtidasCount + 1
+        && !exists(likePath)
+        && existsAfter(likePath);
+      let isUnlike = request.resource.data.curtidasCount == resource.data.curtidasCount - 1
+        && exists(likePath)
+        && !existsAfter(likePath);
+      return isAuthenticated()
+        && changed.hasOnly(['curtidasCount'])
+        && request.resource.data.curtidasCount is int
+        && request.resource.data.curtidasCount >= 0
+        && (isLike || isUnlike);
+    }
+
     // ===============================================================
     // Regras por Coleção
     // ===============================================================
@@ -238,6 +274,29 @@ service cloud.firestore {
     match /inscricoes_bolsao/{inscricaoId} {
       allow read, update, delete: if isStaff();
       allow create: if false;
+    }
+
+    // 8. Comunidade CTA — Notícias públicas para pais e alunos + curtidas protegidas por UID (anônimo ou logado)
+    match /comunidade_posts/{postId} {
+      allow read: if true;
+      allow create: if isStaff()
+        && isValidComunidadePost(request.resource.data)
+        && request.resource.data.curtidasCount == 0;
+      allow update: if (isStaff() && isValidComunidadePost(request.resource.data))
+        || isValidComunidadeLikeDelta(postId);
+      allow delete: if isStaff();
+
+      match /curtidas/{uid} {
+        allow read: if isAuthenticated() && request.auth.uid == uid;
+        allow create: if isAuthenticated()
+          && request.auth.uid == uid
+          && !exists(/databases/$(database)/documents/comunidade_posts/$(postId)/curtidas/$(uid))
+          && request.resource.data.keys().hasOnly(['criadoEm'])
+          && request.resource.data.criadoEm is string
+          && request.resource.data.criadoEm.size() <= 50;
+        allow delete: if isAuthenticated() && request.auth.uid == uid;
+        allow update: if false;
+      }
     }
 
     // Bloqueio padrão para qualquer outra coleção

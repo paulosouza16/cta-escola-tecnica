@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261225_5" />
+    <link rel="stylesheet" href="styles.css?v=20261225_6" />
     <title>CTA Escola Técnica — Seu próximo passo começa aqui</title>
   </head>
   <body>
@@ -475,8 +475,12 @@
             </div>
             <div class="community-header__aside">
               <p>
-                Mais do que salas de aula e laboratórios, somos uma rede de estudantes, professores e ex-alunos conectados pela prática, pela troca de experiências e por projetos que transformam trajetórias.
+                Mais do que salas de aula e laboratórios, somos uma rede de estudantes, pais, professores e ex-alunos conectados pela prática, pelas notícias da escola e por projetos que transformam trajetórias.
               </p>
+              <a class="button button--gold" href="comunidade.html">
+                Ver todas as notícias da Comunidade
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
               <!-- Abas ocultadas temporariamente enquanto os depoimentos aguardam confirmação institucional -->
             </div>
           </div>
@@ -510,6 +514,8 @@
               </div>
             </div>
           </div>
+
+          <div class="community-stories-grid icon-hidden" id="home-comunidade-dinamica" aria-label="Últimas notícias da Comunidade"></div>
 
           <div class="community-stories-grid" id="community-grid">
             <!-- Depoimentos ocultados até confirmação e autorização formal dos estudantes/egressos -->
@@ -795,7 +801,7 @@
             <a href="secretaria.html">Secretaria Online</a>
             <a href="eventos.html">Eventos</a>
             <a href="sobre-o-cta.html">Sobre o CTA</a>
-            <a href="#comunidade">Comunidade</a>
+            <a href="comunidade.html">Comunidade</a>
             <a href="#unidades">Unidade</a>
             <a href="politica-de-privacidade.html">Política de Privacidade</a>
             <a href="inscricao.html">
@@ -841,7 +847,12 @@
       </a>
     </div>
 
-    <script src="script.js?v=20261225_5"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="secretaria-config.js?v=20261225_6"></script>
+    <script src="comunidade.js?v=20261225_6"></script>
+    <script src="script.js?v=20261225_6"></script>
   </body>
 </html>
 

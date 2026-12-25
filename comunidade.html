@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Comunidade CTA Escola Técnica: acompanhe notícias, avisos para pais e alunos, projetos e novidades da Unidade Bangu no Rio de Janeiro."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Comunidade CTA — Notícias para Pais e Alunos | CTA Escola Técnica" />
+    <meta
+      property="og:description"
+      content="Fique por dentro das notícias, projetos, eventos e recados oficiais da CTA Escola Técnica para pais, responsáveis e estudantes."
+    />
+    <meta property="og:image" content="https://cta-escola-tecnica.onrender.com/logo-cta-amarela.png" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=20261225_6" />
+    <title>Comunidade CTA — Notícias para Pais e Alunos | CTA Escola Técnica</title>
+  </head>
+  <body>
+    <div class="site-shell" id="inicio">
+      <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="brand" href="index.html" aria-label="CTA Escola Técnica — início">
+            <img
+              class="brand__logo"
+              src="logo-cta-amarela.png"
+              alt="CTA — Escola Técnica"
+              width="174"
+              height="48"
+            />
+          </a>
+
+          <nav id="mobile-navigation" class="main-nav" aria-label="Navegação principal">
+            <a href="nossos-cursos.html">Cursos</a>
+            <a href="bolsao.html">Bolsão</a>
+            <a href="secretaria.html">Secretaria</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="index.html#unidades">Unidade</a>
+            <a href="sobre-o-cta.html">Sobre</a>
+            <a class="mobile-nav-apply" href="inscricao.html">
+              Inscreva-se
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <a class="header-login-btn" href="secretaria.html?view=aluno#login">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Área do Aluno
+            </a>
+
+            <a class="header-cta" href="inscricao.html">
+              Inscreva-se
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-navigation"
+          >
+            <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg id="icon-close" class="icon-hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="conteudo">
+        <section class="enroll-hero" aria-labelledby="comunidade-page-title">
+          <div class="enroll-hero__inner">
+            <div class="enroll-hero__copy">
+              <p class="eyebrow eyebrow--light"><span></span>COMUNIDADE CTA · PAIS, RESPONSÁVEIS E ALUNOS</p>
+              <h1 id="comunidade-page-title">Notícias da <em>Comunidade</em></h1>
+              <p class="enroll-hero__sub">
+                Acompanhe de perto as novidades, projetos, avisos e conquistas dos nossos estudantes na Unidade Bangu. Acesso livre para famílias e alunos — curta as publicações com 1 clique.
+              </p>
+            </div>
+            <nav class="enroll-breadcrumb" aria-label="Localização da página">
+              <a href="index.html">Home</a>
+              <span>&gt;</span>
+              <span class="current">Comunidade</span>
+            </nav>
+          </div>
+        </section>
+
+        <section class="enroll-section comunidade-page-section" aria-label="Feed de notícias da Comunidade CTA">
+          <div class="comunidade-page-shell">
+            <div class="comunidade-toolbar">
+              <div>
+                <h2>Últimas publicações</h2>
+                <p id="comunidade-status-msg">Carregando notícias da escola...</p>
+              </div>
+              <a class="button button--ghost-navy" href="secretaria.html?view=aluno#login">
+                Avisos internos do aluno
+              </a>
+            </div>
+
+            <div id="comunidade-feedback" class="bolsao-alert icon-hidden" role="status" aria-live="polite"></div>
+
+            <div id="comunidade-feed" class="comunidade-feed-grid"></div>
+
+            <div id="comunidade-load-more-wrap" class="comunidade-load-more icon-hidden">
+              <button type="button" id="comunidade-load-more-btn" class="button button--navy">
+                Carregar mais notícias
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-main">
+          <div class="footer-brand-col">
+            <a class="brand" href="index.html" aria-label="CTA Escola Técnica — início">
+              <img
+                class="brand__logo"
+                src="logo-cta-branca.png"
+                alt="CTA — Escola Técnica"
+                width="174"
+                height="48"
+              />
+            </a>
+            <p>Formação profissional, conhecimento e novas possibilidades para o Rio de Janeiro.</p>
+            <p class="footer-address">
+              <strong>CTA – Unidade Bangu</strong><br />
+              Campus da Universidade Cândido Mendes<br />
+              Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ
+            </p>
+          </div>
+          <div class="footer-links-col">
+            <span class="footer-title">EXPLORE</span>
+            <a href="nossos-cursos.html">Nossos Cursos</a>
+            <a href="bolsao.html">Bolsão do CTA</a>
+            <a href="secretaria.html">Secretaria Online</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="sobre-o-cta.html">Sobre o CTA</a>
+            <a href="comunidade.html">Comunidade</a>
+            <a href="index.html#unidades">Unidade</a>
+            <a href="politica-de-privacidade.html">Política de Privacidade</a>
+            <a href="inscricao.html">
+              Faça sua inscrição
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+          <div class="footer-links-col footer-contact-col">
+            <span class="footer-title">FALE COM A GENTE</span>
+            <a href="tel:+552134493572">(21) 3449-3572</a>
+            <a
+              href="https://wa.me/5521994368367?text=Ol%C3%A1%2C%20CTA!%20Gostaria%20de%20saber%20mais%20sobre%20os%20cursos."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp: (21) 99436-8367
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+            <a href="mailto:faleconosco@ctarj.org.br">
+              faleconosco@ctarj.org.br
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+          <a class="footer-top" href="#inicio" aria-label="Voltar ao início">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="current-year">2026</span> CTA – Escola Técnica. Centro de Tecnologia Aplicada.</span>
+          <span>RIO DE JANEIRO · RJ</span>
+        </div>
+      </footer>
+
+      <a
+        class="whatsapp-float"
+        href="https://wa.me/5521994368367?text=Ol%C3%A1%2C%20CTA!%20Gostaria%20de%20saber%20mais%20sobre%20os%20cursos."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Fale com o CTA pelo WhatsApp"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span>Fale com o CTA</span>
+      </a>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="secretaria-config.js?v=20261225_6"></script>
+    <script src="comunidade.js?v=20261225_6"></script>
+    <script src="script.js?v=20261225_6"></script>
+  </body>
+</html>
