@@ -53,12 +53,17 @@ service cloud.firestore {
         'nome', 'email', 'telefone', 'unidade', 'curso',
         'segmento', 'comoConheceu', 'criadoEm', 'status'
       ];
+      let segmentosNaoTecnicos = ['Ensino Médio Geral & EJA', 'Qualificação Profissional'];
+      let cursoOpcionalValido = ('segmento' in data)
+        && data.segmento in segmentosNaoTecnicos
+        && data.unidade == 'Bangu'
+        && data.curso == '';
       return data.keys().hasOnly(allowedKeys)
-        && data.keys().hasAll(['nome', 'email', 'unidade', 'curso', 'criadoEm'])
+        && data.keys().hasAll(['nome', 'email', 'telefone', 'unidade', 'curso', 'criadoEm'])
         && data.nome is string && data.nome.size() >= 3 && data.nome.size() <= 120
         && isValidEmail(data.email)
-        && isValidCursoBangu(data.unidade, data.curso)
-        && isValidOptionalString(data, 'telefone', 0, 25)
+        && data.telefone is string && data.telefone.size() >= 10 && data.telefone.size() <= 25
+        && (isValidCursoBangu(data.unidade, data.curso) || cursoOpcionalValido)
         && isValidOptionalString(data, 'segmento', 0, 60)
         && isValidOptionalString(data, 'comoConheceu', 0, 80)
         && isValidOptionalString(data, 'status', 0, 40)

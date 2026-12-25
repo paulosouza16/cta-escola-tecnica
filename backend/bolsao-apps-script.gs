@@ -14,7 +14,7 @@
  * Credenciais/Configurações (armazenadas em Propriedades do Script — sem segredos no código):
  * - SECRETARIA_EMAIL: e-mail da secretaria para notificações
  * - SPREADSHEET_ID: ID da planilha Google onde as inscrições serão salvas
- * - BOLSAO_EDICAO_PADRAO: código da edição atual (ex.: BOLSAO-CTA-2026)
+ * - BOLSAO_EDICAO_PADRAO: código da edição atual (ex.: BOLSAO-CTA-2027)
  */
 
 var ALLOWED_COURSES_BY_UNIT = {

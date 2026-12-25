@@ -211,12 +211,44 @@ document.addEventListener("DOMContentLoaded", () => {
     syncEnrollCourses("Bangu", cursoParam || undefined);
   }
 
+  const segmentoSelectEnroll = document.getElementById("segmento");
+  const cursoReqStar = document.getElementById("curso-req-star");
+  const hintCursoEl = document.getElementById("hint-curso");
+  const NON_TECHNICAL_SEGMENTS = ["Ensino Médio Geral & EJA", "Qualificação Profissional"];
+
+  function isTechnicalSegment(segValue) {
+    return !NON_TECHNICAL_SEGMENTS.includes(String(segValue || "").trim());
+  }
+
+  function syncCourseRequirementUI() {
+    if (!cursoSelect) return;
+    const seg = segmentoSelectEnroll ? segmentoSelectEnroll.value : "";
+    const required = isTechnicalSegment(seg);
+    cursoSelect.required = required;
+    if (cursoReqStar) {
+      cursoReqStar.classList.toggle("icon-hidden", !required);
+    }
+    if (hintCursoEl) {
+      hintCursoEl.textContent = required
+        ? "Obrigatório para os cursos técnicos."
+        : "Opcional para este segmento — você pode deixar em branco.";
+    }
+    if (!required) {
+      cursoSelect.classList.remove("form-select--error");
+      document.getElementById("error-curso")?.classList.add("icon-hidden");
+    }
+  }
+
+  if (segmentoSelectEnroll) {
+    segmentoSelectEnroll.addEventListener("change", syncCourseRequirementUI);
+    syncCourseRequirementUI();
+  }
+
   if (enrollForm) {
     enrollForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nomeEl = document.getElementById("nome");
       const emailEl = document.getElementById("email");
-      const emailConfirmEl = document.getElementById("emailConfirm");
       const telefoneEl = document.getElementById("telefone");
       const segmentoEl = document.getElementById("segmento");
       const unidadeEl = document.getElementById("unidade");
@@ -225,21 +257,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const errorNome = document.getElementById("error-nome");
       const errorEmail = document.getElementById("error-email");
+      const errorTelefone = document.getElementById("error-telefone");
       const errorUnidade = document.getElementById("error-unidade");
       const errorCurso = document.getElementById("error-curso");
 
       const nome = nomeEl ? nomeEl.value.trim() : "";
       const email = emailEl ? emailEl.value.trim() : "";
-      const emailConfirm = emailConfirmEl ? emailConfirmEl.value.trim() : "";
       const telefone = telefoneEl ? telefoneEl.value.trim() : "";
+      const telefoneDigits = telefone.replace(/\D/g, "");
       const segmento = segmentoEl ? segmentoEl.value : "";
       const unidade = unidadeEl ? unidadeEl.value : "";
       const curso = cursoEl ? cursoEl.value : "";
       const comoConheceu = comoConheceuEl ? comoConheceuEl.value : "";
+      const cursoObrigatorio = isTechnicalSegment(segmento);
 
       let valid = true;
 
-      if (!nome) {
+      if (nome.length < 3) {
         valid = false;
         nomeEl?.classList.add("form-input--error");
         errorNome?.classList.remove("icon-hidden");
@@ -248,19 +282,23 @@ document.addEventListener("DOMContentLoaded", () => {
         errorNome?.classList.add("icon-hidden");
       }
 
-      const emailValid =
-        email.length > 3 &&
-        email.includes("@") &&
-        email.toLowerCase() === emailConfirm.toLowerCase();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       if (!emailValid) {
         valid = false;
         emailEl?.classList.add("form-input--error");
-        emailConfirmEl?.classList.add("form-input--error");
         errorEmail?.classList.remove("icon-hidden");
       } else {
         emailEl?.classList.remove("form-input--error");
-        emailConfirmEl?.classList.remove("form-input--error");
         errorEmail?.classList.add("icon-hidden");
+      }
+
+      if (telefoneDigits.length < 10 || telefoneDigits.length > 11) {
+        valid = false;
+        telefoneEl?.classList.add("form-input--error");
+        errorTelefone?.classList.remove("icon-hidden");
+      } else {
+        telefoneEl?.classList.remove("form-input--error");
+        errorTelefone?.classList.add("icon-hidden");
       }
 
       if (!unidade || !ALLOWED_ENROLL_COURSES[unidade]) {
@@ -273,7 +311,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const allowedCoursesForUnit = ALLOWED_ENROLL_COURSES[unidade] || [];
-      if (!curso || (unidade && !allowedCoursesForUnit.includes(curso))) {
+      const cursoValido = cursoObrigatorio
+        ? Boolean(curso && allowedCoursesForUnit.includes(curso))
+        : !curso || allowedCoursesForUnit.includes(curso);
+      if (!cursoValido) {
         valid = false;
         cursoEl?.classList.add("form-select--error");
         errorCurso?.classList.remove("icon-hidden");
@@ -371,10 +412,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const summaryItems = [
           ["Nome", nome],
           ["E-mail", email],
-          telefone ? ["Telefone", telefone] : null,
+          ["WhatsApp", telefone],
           segmento ? ["Segmento", segmento] : null,
           ["Unidade", "CTA – Unidade Bangu"],
-          ["Curso de interesse", curso],
+          curso ? ["Curso de interesse", curso] : null,
           comoConheceu ? ["Como nos conheceu", comoConheceu] : null
         ].filter(Boolean);
         summaryItems.forEach(([label, val]) => {
@@ -391,10 +432,10 @@ document.addEventListener("DOMContentLoaded", () => {
         "Olá, CTA! Gostaria de realizar minha inscrição:",
         `• Nome: ${nome}`,
         `• E-mail: ${email}`,
-        telefone ? `• Telefone: ${telefone}` : null,
+        `• WhatsApp: ${telefone}`,
         segmento ? `• Segmento: ${segmento}` : null,
         `• Unidade: ${unidade}`,
-        `• Curso de interesse: ${curso}`,
+        curso ? `• Curso de interesse: ${curso}` : null,
         comoConheceu ? `• Como conheceu: ${comoConheceu}` : null,
       ].filter(Boolean);
 
@@ -403,7 +444,8 @@ document.addEventListener("DOMContentLoaded", () => {
         whatsappLink.setAttribute("href", `https://wa.me/5521994368367?text=${textEncoded}`);
       }
       if (mailtoLink) {
-        const subjectEncoded = encodeURIComponent(`Nova Inscrição CTA — ${nome} (${curso})`);
+        const assuntoCurso = curso || segmento || "Pré-inscrição";
+        const subjectEncoded = encodeURIComponent(`Nova Inscrição CTA — ${nome} (${assuntoCurso})`);
         mailtoLink.setAttribute(
           "href",
           `mailto:faleconosco@ctarj.org.br?subject=${subjectEncoded}&body=${textEncoded}`
@@ -420,6 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
         enrollForm.reset();
         if (unidadeSelectEnroll) unidadeSelectEnroll.value = "Bangu";
         syncEnrollCourses("Bangu", "");
+        syncCourseRequirementUI();
         enrollSuccess?.classList.add("icon-hidden");
         enrollForm.classList.remove("icon-hidden");
       });
@@ -1113,7 +1156,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const edicaoBolsao =
-      bolsaoForm.getAttribute("data-edicao") || "BOLSAO-CTA-2026";
+      bolsaoForm.getAttribute("data-edicao") || "BOLSAO-CTA-2027";
     const apiUrl = (bolsaoForm.getAttribute("data-api-url") || "").trim();
     const emailClean = (emailInput ? emailInput.value.trim() : "").toLowerCase();
     const dedupeKey = `${edicaoBolsao}::${emailClean}`;
@@ -1398,7 +1441,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (resp.ok) {
           const json = await resp.json();
           if (json && Array.isArray(json.eventos)) {
-            return json.eventos;
+            return json.eventos.filter((ev) => ev && !ev.oculto);
           }
         }
       } catch (_e) {
@@ -1408,7 +1451,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (fallbackEl) {
         try {
           const parsed = JSON.parse(fallbackEl.textContent || "{}");
-          return Array.isArray(parsed.eventos) ? parsed.eventos : [];
+          return Array.isArray(parsed.eventos) ? parsed.eventos.filter((ev) => ev && !ev.oculto) : [];
         } catch (_err) {
           return [];
         }

@@ -130,7 +130,7 @@ const careerTrails = [
         phase: "ENSINO SUPERIOR & LIDERANÇA",
         title: "Graduação, Concursos & Negócio Próprio",
         desc: "Quem faz o técnico chega na faculdade com enorme vantagem prática, além de poder prestar concursos técnicos ou abrir sua própria empresa de engenharia/serviços.",
-        tags: ["Engenharia Elétrica", "Eng. de Controle e Automação", "Concursos (Petrobras, Furnas, etc.)", "Empresa de Instalações"],
+        tags: ["Engenharia Elétrica", "Eng. de Controle e Automação", "Concursos (Petrobras, Forças Armadas, prefeituras)", "Empresa de Instalações"],
       },
     ],
   },
@@ -794,27 +794,7 @@ export default function Home() {
                 </a>
               </div>
             </article>
-
-            <article className="life-card evento-card">
-              <a href="/eventos.html#cerimonia-do-jaleco" className="evento-card__media-link">
-                <div className="life-card__media evento-card__media--placeholder">
-                  <div className="evento-placeholder-cover">
-                    <span className="evento-placeholder-cover__badge">Em breve</span>
-                    <strong>CERIMÔNIA DO JALECO</strong>
-                    <span>Fotos em organização</span>
-                  </div>
-                  <span className="life-card__tag">Solenidade</span>
-                </div>
-              </a>
-              <div className="life-card__body">
-                <span className="life-card__meta">Solenidade da Saúde</span>
-                <h3>CERIMÔNIA DO JALECO</h3>
-                <p>Celebração simbólica de acolhimento, ética profissional e compromisso com o cuidado para os estudantes de Enfermagem.</p>
-                <a className="evento-card__cta" href="/eventos.html#cerimonia-do-jaleco">
-                  Ver detalhes do evento <ArrowRight size={15} />
-                </a>
-              </div>
-            </article>
+            {/* Card da Cerimônia do Jaleco oculto até envio das fotos oficiais */}
           </div>
         </section>
 

@@ -103,6 +103,7 @@
     },
     {
       "id": "cerimonia-do-jaleco",
+      "oculto": true,
       "titulo": "CERIMÔNIA DO JALECO",
       "tipo": "Solenidade da Saúde",
       "ano": "",

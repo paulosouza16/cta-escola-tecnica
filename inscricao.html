@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261225_3" />
+    <link rel="stylesheet" href="styles.css?v=20261225_4" />
     <title>Faça já sua inscrição! — CTA Escola Técnica</title>
   </head>
   <body>
@@ -41,13 +41,11 @@
             <a href="bolsao.html">Bolsão</a>
             <a href="secretaria.html">Secretaria</a>
             <a href="eventos.html">Eventos</a>
-            <a href="index.html#trilhas">Trilhas</a>
-            <a href="index.html#comunidade">Comunidade</a>
             <a href="index.html#unidades">Unidade</a>
-            <a href="index.html#contato">Contato</a>
-            <a class="mobile-nav-apply" href="index.html">
-              Voltar ao início
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <a href="sobre-o-cta.html">Sobre</a>
+            <a class="mobile-nav-apply" href="inscricao.html">
+              Inscreva-se
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </a>
           </nav>
 
@@ -57,9 +55,9 @@
               Área do Aluno
             </a>
 
-            <a class="header-cta" href="index.html">
-              Voltar ao início
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <a class="header-cta" href="inscricao.html" aria-current="page">
+              Inscreva-se
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </a>
           </div>
 
@@ -157,54 +155,39 @@
                   <span class="form-error icon-hidden" id="error-nome">Por favor, informe seu nome completo.</span>
                 </div>
 
-                <div class="form-field">
-                  <div class="form-row">
-                    <div class="form-field">
-                      <label class="form-label" for="email">
-                        Email <span class="req">*</span>
-                      </label>
-                      <input
-                        class="form-input"
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="seuemail@exemplo.com"
-                        required
-                        autocomplete="email"
-                      />
-                      <span class="form-hint">E-mail</span>
-                    </div>
-                    <div class="form-field">
-                      <label class="form-label" for="emailConfirm">
-                        Confirmar Email <span class="req">*</span>
-                      </label>
-                      <input
-                        class="form-input"
-                        type="email"
-                        id="emailConfirm"
-                        name="emailConfirm"
-                        placeholder="Repita seu e-mail"
-                        required
-                        autocomplete="email"
-                      />
-                      <span class="form-hint">Confirmar e-mail</span>
-                    </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label" for="email">
+                      E-mail <span class="req">*</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="seuemail@exemplo.com"
+                      required
+                      autocomplete="email"
+                    />
+                    <span class="form-error icon-hidden" id="error-email">Informe um endereço de e-mail válido.</span>
                   </div>
-                  <span class="form-error icon-hidden" id="error-email">Verifique se os dois campos de e-mail estão preenchidos e iguais.</span>
-                </div>
 
-                <div class="form-field">
-                  <label class="form-label" for="telefone">
-                    Telefone/Celular
-                  </label>
-                  <input
-                    class="form-input"
-                    type="tel"
-                    id="telefone"
-                    name="telefone"
-                    placeholder="Digite o seu número — ex.: (21) 99999-9999"
-                    autocomplete="tel"
-                  />
+                  <div class="form-field">
+                    <label class="form-label" for="telefone">
+                      WhatsApp <span class="req">*</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      type="tel"
+                      id="telefone"
+                      name="telefone"
+                      placeholder="(21) 99999-9999"
+                      required
+                      maxlength="15"
+                      autocomplete="tel"
+                    />
+                    <span class="form-error icon-hidden" id="error-telefone">Informe um número de WhatsApp válido com DDD.</span>
+                  </div>
                 </div>
 
                 <div class="form-field">
@@ -233,9 +216,9 @@
                     <span class="form-error icon-hidden" id="error-unidade">Unidade fixa: CTA – Unidade Bangu.</span>
                   </div>
 
-                  <div class="form-field">
+                  <div class="form-field" id="curso-field-wrap">
                     <label class="form-label" for="curso">
-                      Curso de interesse <span class="req">*</span>
+                      Curso de interesse <span class="req" id="curso-req-star">*</span>
                     </label>
                     <select class="form-select" id="curso" name="curso" required>
                       <option value="">Selecione o curso</option>
@@ -243,7 +226,8 @@
                       <option value="Enfermagem">Enfermagem</option>
                       <option value="Informática">Informática</option>
                     </select>
-                    <span class="form-error icon-hidden" id="error-curso">Por favor, selecione o curso de interesse.</span>
+                    <span class="form-hint" id="hint-curso">Obrigatório para cursos técnicos; opcional para Ensino Médio Geral &amp; EJA.</span>
+                    <span class="form-error icon-hidden" id="error-curso">Por favor, selecione o curso técnico de interesse.</span>
                   </div>
                 </div>
 
@@ -405,8 +389,8 @@
 
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-    <script src="secretaria-config.js?v=20261225_3"></script>
-    <script src="script.js?v=20261225_3"></script>
+    <script src="secretaria-config.js?v=20261225_4"></script>
+    <script src="script.js?v=20261225_4"></script>
   </body>
 </html>
 
