@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /painel-secretaria.html
+Disallow: /backend/
+Disallow: /ctaescola/
+
+Sitemap: https://cta-escola-tecnica.onrender.com/sitemap.xml

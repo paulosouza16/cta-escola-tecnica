@@ -1627,6 +1627,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const dbInscricoesCount = document.getElementById("db-inscricoes-count");
     const dbInscricoesList = document.getElementById("db-inscricoes-list");
     const exportInscricoesBtn = document.getElementById("painel-export-inscricoes-btn");
+    const inscBuscaInput = document.getElementById("painel-insc-busca");
+    const inscFiltroStatusSelect = document.getElementById("painel-insc-filtro-status");
+    const inscFeedbackEl = document.getElementById("painel-insc-feedback");
 
     const dbAlunosCount = document.getElementById("db-alunos-count");
     const dbAlunosList = document.getElementById("db-alunos-list");
@@ -1672,6 +1675,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (newsletterCountEl) newsletterCountEl.textContent = "0";
       if (dbInscricoesList) dbInscricoesList.innerHTML = "";
       if (dbInscricoesCount) dbInscricoesCount.textContent = "0";
+      if (inscFeedbackEl) {
+        inscFeedbackEl.textContent = "";
+        inscFeedbackEl.classList.add("icon-hidden");
+      }
       if (dbAlunosList) dbAlunosList.innerHTML = "";
       if (dbAlunosCount) dbAlunosCount.textContent = "0";
       if (dbBolsaoList) dbBolsaoList.innerHTML = "";
@@ -2060,25 +2067,138 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    const INSCRICAO_STATUS_OPTIONS = [
+      "Pendente de Contato",
+      "Em atendimento",
+      "Matriculado",
+      "Sem interesse"
+    ];
+
+    function renderStaffInscricoesList() {
+      if (!isVerifiedStaff || !dbInscricoesList) return;
+      const termo = String(inscBuscaInput?.value || "").trim().toLowerCase();
+      const statusFiltro = String(inscFiltroStatusSelect?.value || "").trim();
+
+      const filtradas = staffInscricoes.filter((ins) => {
+        const st = ins.status || "Pendente de Contato";
+        if (statusFiltro && st !== statusFiltro) return false;
+        if (!termo) return true;
+        const alvo = [ins.nome, ins.email, ins.telefone, ins.curso, ins.segmento, ins.comoConheceu]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return alvo.includes(termo);
+      });
+
+      if (dbInscricoesCount) {
+        dbInscricoesCount.textContent =
+          filtradas.length === staffInscricoes.length
+            ? String(staffInscricoes.length)
+            : `${filtradas.length} de ${staffInscricoes.length}`;
+      }
+
+      dbInscricoesList.innerHTML = "";
+      if (filtradas.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "form-hint";
+        empty.textContent =
+          staffInscricoes.length === 0
+            ? "Nenhuma pré-inscrição recebida pelo site ainda."
+            : "Nenhuma pré-inscrição encontrada com os filtros selecionados.";
+        dbInscricoesList.appendChild(empty);
+        return;
+      }
+
+      filtradas.forEach((ins) => {
+        const item = document.createElement("div");
+        item.className = "inscricao-admin-item";
+
+        const info = document.createElement("div");
+        info.className = "inscricao-admin-item__meta";
+
+        const titleLine = document.createElement("strong");
+        const cursoOuSeg = ins.curso || ins.segmento || "Sem curso técnico";
+        titleLine.textContent = `${ins.nome || "Interessado"} — ${cursoOuSeg}`;
+
+        const subLine = document.createElement("span");
+        const dataTxt = formatDateBR(ins.criadoEm);
+        const segTxt = ins.segmento && ins.curso ? ` · ${ins.segmento}` : "";
+        const telTxt = ins.telefone ? ` · ${ins.telefone}` : "";
+        subLine.textContent = `${dataTxt} · ${ins.email || "—"}${telTxt} · ${ins.unidade || "Bangu"}${segTxt}`;
+
+        info.appendChild(titleLine);
+        info.appendChild(subLine);
+
+        const actions = document.createElement("div");
+        actions.className = "inscricao-admin-item__actions";
+
+        const telDigits = onlyDigits(ins.telefone || "");
+        if (telDigits.length >= 10) {
+          const wppLink = document.createElement("a");
+          wppLink.className = "button button--ghost-navy";
+          wppLink.href = `https://wa.me/55${telDigits}`;
+          wppLink.target = "_blank";
+          wppLink.rel = "noopener noreferrer";
+          wppLink.textContent = "WhatsApp";
+          actions.appendChild(wppLink);
+        }
+
+        const statusSelect = document.createElement("select");
+        statusSelect.className = "form-select inscricao-status-select";
+        statusSelect.setAttribute("aria-label", `Status de atendimento de ${ins.nome || "interessado"}`);
+        const currentStatus = ins.status || "Pendente de Contato";
+        const opts = INSCRICAO_STATUS_OPTIONS.includes(currentStatus)
+          ? INSCRICAO_STATUS_OPTIONS
+          : [currentStatus, ...INSCRICAO_STATUS_OPTIONS];
+        opts.forEach((st) => {
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st;
+          if (st === currentStatus) opt.selected = true;
+          statusSelect.appendChild(opt);
+        });
+
+        statusSelect.addEventListener("change", async () => {
+          if (!isVerifiedStaff || !ins.id) return;
+          const novoStatus = statusSelect.value;
+          statusSelect.disabled = true;
+          try {
+            await db.collection("inscricoes").doc(ins.id).update({ status: novoStatus });
+            ins.status = novoStatus;
+            if (inscFeedbackEl) {
+              inscFeedbackEl.className = "bolsao-alert bolsao-alert--success";
+              inscFeedbackEl.textContent = `Status de ${ins.nome || "interessado"} atualizado para "${novoStatus}".`;
+            }
+          } catch (err) {
+            console.error("Erro ao atualizar status da inscrição:", err);
+            statusSelect.value = ins.status || "Pendente de Contato";
+            if (inscFeedbackEl) {
+              inscFeedbackEl.className = "bolsao-alert bolsao-alert--error";
+              inscFeedbackEl.textContent = "Não foi possível atualizar o status no momento.";
+            }
+          } finally {
+            statusSelect.disabled = false;
+          }
+        });
+
+        actions.appendChild(statusSelect);
+        item.appendChild(info);
+        item.appendChild(actions);
+        dbInscricoesList.appendChild(item);
+      });
+    }
+
+    if (inscBuscaInput) {
+      inscBuscaInput.addEventListener("input", renderStaffInscricoesList);
+    }
+    if (inscFiltroStatusSelect) {
+      inscFiltroStatusSelect.addEventListener("change", renderStaffInscricoesList);
+    }
+
     function renderStaffDatabaseTables() {
       if (!isVerifiedStaff) return;
 
-      if (dbInscricoesCount) dbInscricoesCount.textContent = String(staffInscricoes.length);
-      if (dbInscricoesList) {
-        dbInscricoesList.innerHTML = "";
-        if (staffInscricoes.length === 0) {
-          dbInscricoesList.textContent = "Nenhuma pré-inscrição recebida pelo site ainda.";
-        } else {
-          staffInscricoes.forEach((ins) => {
-            const row = document.createElement("div");
-            const dataTxt = formatDateBR(ins.criadoEm);
-            const segTxt = ins.segmento ? ` · ${ins.segmento}` : "";
-            const telTxt = ins.telefone ? ` · ${ins.telefone}` : "";
-            row.textContent = `${dataTxt} · ${ins.nome || "—"} · ${ins.email || "—"}${telTxt} · ${ins.unidade || "Bangu"} · ${ins.curso || "—"}${segTxt}`;
-            dbInscricoesList.appendChild(row);
-          });
-        }
-      }
+      renderStaffInscricoesList();
 
       if (dbAlunosCount) dbAlunosCount.textContent = String(staffAlunos.length);
       if (dbAlunosList) {

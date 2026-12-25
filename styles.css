@@ -7150,3 +7150,89 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Polimento — Gestão de Pré-Inscrições no Painel (Busca + Status)
+   ========================================================================== */
+.inscricoes-filter-bar {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+  margin: 14px 0 16px;
+}
+
+.inscricoes-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.inscricao-admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #e2e7f0;
+  border-radius: 8px;
+  background: #f8f9fc;
+}
+
+.inscricao-admin-item__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.inscricao-admin-item__meta strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.inscricao-admin-item__meta span {
+  font-size: 12.5px;
+  color: #4a576d;
+  word-break: break-word;
+}
+
+.inscricao-admin-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.inscricao-admin-item__actions .button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.inscricao-status-select {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  width: auto;
+  min-width: 175px;
+}
+
+@media (max-width: 760px) {
+  .inscricoes-filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .inscricao-admin-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inscricao-admin-item__actions {
+    flex-wrap: wrap;
+  }
+
+  .inscricao-status-select {
+    flex: 1;
+  }
+}
