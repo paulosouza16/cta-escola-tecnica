@@ -1124,6 +1124,10 @@ img {
   align-items: stretch;
 }
 
+.location-cards--single {
+  grid-template-columns: 1fr;
+}
+
 .location-card {
   position: relative;
   min-height: 216px;
@@ -1351,6 +1355,15 @@ img {
   color: #a7b2c2;
   font-size: 11px;
   line-height: 1.7;
+}
+
+.footer-brand-col>.footer-address {
+  max-width: 320px;
+  margin-top: 12px;
+}
+
+.footer-brand-col>.footer-address strong {
+  color: #ffffff;
 }
 
 .footer-links-col {
@@ -3952,7 +3965,7 @@ img {
 }
 
 /* ==========================================================================
-   Mapa Interativo das Unidades (#unidades)
+   Mapa Interativo da Unidade (#unidades)
    ========================================================================== */
 .location-card {
   cursor: pointer;

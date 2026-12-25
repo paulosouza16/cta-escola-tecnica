@@ -2,9 +2,8 @@
  * BACK-END SERVERLESS — BOLSÃO DO CTA (Google Apps Script)
  *
  * Funcionalidades:
- * 1. Valida no back-end a regra crítica Unidade x Curso:
+ * 1. Valida no back-end a regra Unidade x Curso (Unidade única Bangu):
  *    - Bangu: Eletrotécnica, Enfermagem, Informática.
- *    - Campo Grande: SOMENTE Eletrotécnica e Informática (rejeita Enfermagem).
  * 2. Valida CPF matematicamente (candidato e responsável).
  * 3. Exige dados completos do responsável quando o candidato é menor de 18 anos.
  * 4. Bloqueia spam via campo honeypot (website_url).
@@ -19,8 +18,7 @@
  */
 
 var ALLOWED_COURSES_BY_UNIT = {
-  "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"],
-  "Campo Grande": ["Eletrotécnica", "Informática"]
+  "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"]
 };
 
 function onlyDigits(val) {
@@ -127,15 +125,15 @@ function doPost(e) {
       }
     }
 
-    // 4. REGRA CRÍTICA DE NEGÓCIO: Unidade x Curso
+    // 4. REGRA DE NEGÓCIO: Unidade única Bangu x Curso
     var allowedCourses = ALLOWED_COURSES_BY_UNIT[unidade];
     if (!allowedCourses) {
-      return jsonResponse({ ok: false, error: "Unidade inválida. Escolha Bangu ou Campo Grande." });
+      return jsonResponse({ ok: false, error: "Unidade inválida. A unidade ativa é Bangu." });
     }
     if (allowedCourses.indexOf(curso) === -1) {
       return jsonResponse({
         ok: false,
-        error: "O curso " + curso + " não é oferecido na unidade " + unidade + ". Em Campo Grande estão disponíveis apenas Eletrotécnica e Informática."
+        error: "Curso inválido. Na Unidade Bangu estão disponíveis Eletrotécnica, Enfermagem e Informática."
       });
     }
     if (!escolaridade) {

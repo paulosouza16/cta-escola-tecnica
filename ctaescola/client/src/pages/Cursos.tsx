@@ -58,7 +58,7 @@ function PageHeader({ enrollHref = "/inscricao" }: { enrollHref?: string }) {
             Comunidade
           </a>
           <a href="/#unidades" onClick={() => setMenuOpen(false)}>
-            Unidades
+            Unidade
           </a>
           <a href="/#contato" onClick={() => setMenuOpen(false)}>
             Contato
@@ -104,6 +104,13 @@ function PageFooter({ whatsappHref = WHATSAPP }: { whatsappHref?: string }) {
             <p>
               Formação profissional, conhecimento e novas possibilidades para o Rio de Janeiro.
             </p>
+            <p className="footer-address">
+              <strong>CTA – Unidade Bangu</strong>
+              <br />
+              Campus da Universidade Cândido Mendes
+              <br />
+              Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ
+            </p>
           </div>
           <div className="footer-links-col">
             <span className="footer-title">EXPLORE</span>
@@ -113,7 +120,7 @@ function PageFooter({ whatsappHref = WHATSAPP }: { whatsappHref?: string }) {
             <a href="/eventos.html">Eventos</a>
             <a href="/sobre-o-cta">Sobre o CTA</a>
             <a href="/#comunidade">Comunidade</a>
-            <a href="/#unidades">Unidades</a>
+            <a href="/#unidades">Unidade</a>
             <a href="/inscricao">
               Faça sua inscrição <ArrowUpRight size={13} />
             </a>
@@ -308,7 +315,7 @@ export function NossosCursos() {
           <div className="closing-cta__copy">
             <p className="eyebrow eyebrow--light">
               <span />
-              COMO CHEGAR · BANGU &amp; CAMPO GRANDE
+              COMO CHEGAR · UNIDADE BANGU
             </p>
             <h2 id="closing-title">
               Pronto para iniciar
@@ -316,7 +323,7 @@ export function NossosCursos() {
               <em>sua formação?</em>
             </h2>
             <p>
-              Visite nossas unidades em Bangu (Campus da Universidade Cândido Mendes) e Campo Grande (Rua Cariús, 223) ou faça sua pré-inscrição online.
+              Visite nossa unidade em Bangu — Campus da Universidade Cândido Mendes, Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ — ou faça sua pré-inscrição online.
             </p>
             <div className="closing-actions">
               <a className="button button--gold" href="/inscricao">
@@ -333,7 +340,7 @@ export function NossosCursos() {
             </div>
           </div>
           <div className="closing-cta__side">
-            <span className="closing-cta__label">BANGU &amp; CAMPO GRANDE · RJ</span>
+            <span className="closing-cta__label">UNIDADE BANGU · RJ</span>
             <span className="closing-cta__big">
               Seu caminho.
               <br />
@@ -546,11 +553,11 @@ function CourseDetailLayout({ data }: { data: CourseDetailData }) {
               </div>
 
               <div className="enroll-aside-card">
-                <span className="enroll-aside-card__tag">UNIDADES · ZONA OESTE</span>
-                <h3>Bangu &amp; Campo Grande</h3>
+                <span className="enroll-aside-card__tag">NOSSA UNIDADE · ZONA OESTE</span>
+                <h3>CTA – Unidade Bangu</h3>
                 <p>
-                  <strong>Bangu:</strong> Campus da Universidade Cândido Mendes.<br />
-                  <strong>Campo Grande:</strong> Rua Cariús, 223.<br />
+                  Campus da Universidade Cândido Mendes<br />
+                  Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ<br />
                   Consulte disponibilidade de turmas e turnos para {data.enrollCourseParam}.
                 </p>
                 <div className="enroll-contact-list">
@@ -679,7 +686,7 @@ export function CursoInformatica() {
         icon: Laptop,
         profileHeading: "Desenvolvimento de sistemas e tecnologias WEB",
         profileText:
-          "O Profissional Técnico em Informática formado por nossas Escolas será responsável pela execução de tarefas ligadas à concepção de programas para computadores, com ênfase em ambiente de INTERNET (WEB), voltado para software livre, face ser este segmento o de maior coeficiente de empregabilidade para formação técnica, nesta área.",
+          "O Profissional Técnico em Informática formado por nossa Escola será responsável pela execução de tarefas ligadas à concepção de programas para computadores, com ênfase em ambiente de INTERNET (WEB), voltado para software livre, face ser este segmento o de maior coeficiente de empregabilidade para formação técnica, nesta área.",
         modalitiesCourseName: "Técnico em Informática",
         enrollCourseParam: "Informática",
         whatsappText: "Olá, CTA! Gostaria de saber mais sobre o curso Técnico em Informática.",
@@ -769,7 +776,7 @@ export function SobreOCTA() {
               </div>
               <div className="catalog-badge">
                 <span>PRESENÇA NA ZONA OESTE · RJ</span>
-                <strong>Unidades Bangu &amp; Campo Grande</strong>
+                <strong>CTA – Unidade Bangu</strong>
               </div>
             </div>
           </div>
@@ -846,11 +853,11 @@ export function SobreOCTA() {
               </div>
 
               <div className="enroll-aside-card">
-                <span className="enroll-aside-card__tag">UNIDADES · ZONA OESTE</span>
-                <h3>Bangu &amp; Campo Grande</h3>
+                <span className="enroll-aside-card__tag">NOSSA UNIDADE · ZONA OESTE</span>
+                <h3>CTA – Unidade Bangu</h3>
                 <p>
-                  <strong>Bangu:</strong> Campus da Universidade Cândido Mendes.<br />
-                  <strong>Campo Grande:</strong> Rua Cariús, 223.<br />
+                  Campus da Universidade Cândido Mendes<br />
+                  Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ<br />
                   Atendimento presencial e suporte completo para estudantes e responsáveis.
                 </p>
                 <div className="enroll-contact-list">

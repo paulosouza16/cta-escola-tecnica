@@ -87,7 +87,7 @@ const navItems = [
   { label: "Eventos", href: "/eventos.html" },
   { label: "Trilhas", href: "#trilhas" },
   { label: "Comunidade", href: "#comunidade" },
-  { label: "Unidades", href: "#unidades" },
+  { label: "Unidade", href: "#unidades" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -316,25 +316,13 @@ export default function Home() {
   const [paused, setPaused] = useState(false);
   const [communityFilter, setCommunityFilter] = useState<"all" | "depoimentos" | "vivencia">("all");
   const [activeTrail, setActiveTrail] = useState<"eletrotecnica" | "enfermagem" | "informatica">("eletrotecnica");
-  const [activeMapUnit, setActiveMapUnit] = useState<"bangu" | "campogrande">("bangu");
-
-  const mapUnits = {
-    bangu: {
-      title: "Unidade Bangu · Zona Oeste",
-      address: "Campus da Universidade Cândido Mendes — Bangu, Rio de Janeiro - RJ",
-      embedUrl:
-        "https://maps.google.com/maps?q=Universidade+Candido+Mendes+Bangu+Rio+de+Janeiro&t=&z=16&ie=UTF8&iwloc=&output=embed",
-      routeUrl:
-        "https://www.google.com/maps/search/?api=1&query=Universidade+Candido+Mendes+Bangu+Rio+de+Janeiro",
-    },
-    campogrande: {
-      title: "Unidade Campo Grande · Zona Oeste",
-      address: "Rua Cariús, 223 — Campo Grande, Rio de Janeiro - RJ",
-      embedUrl:
-        "https://maps.google.com/maps?q=Rua+Carius+223+Campo+Grande+Rio+de+Janeiro&t=&z=16&ie=UTF8&iwloc=&output=embed",
-      routeUrl:
-        "https://www.google.com/maps/search/?api=1&query=Rua+Carius+223+Campo+Grande+Rio+de+Janeiro",
-    },
+  const banguUnit = {
+    title: "CTA – Unidade Bangu",
+    address: "Campus da Universidade Cândido Mendes · Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ",
+    embedUrl:
+      "https://maps.google.com/maps?q=Rua+Doze,+409,+Bangu,+Rio+de+Janeiro+-+RJ&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    routeUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Rua+Doze%2C+409+-+Bangu%2C+Rio+de+Janeiro+-+RJ",
   };
 
   useEffect(() => {
@@ -740,7 +728,7 @@ export default function Home() {
             <div className="community-banner__copy">
               <span className="community-banner__eyebrow">FAÇA PARTE DESSA HISTÓRIA</span>
               <h3>Estuda ou já se formou no CTA? Quer começar sua trajetória com a gente?</h3>
-              <p>Venha conhecer nossas unidades em Bangu e Campo Grande ou compartilhe sua experiência com a nossa equipe.</p>
+              <p>Venha conhecer nossa unidade em Bangu ou compartilhe sua experiência com a nossa equipe.</p>
             </div>
             <div className="community-banner__actions">
               <a className="button button--gold" href={APPLY}>
@@ -765,7 +753,7 @@ export default function Home() {
               <h2 id="eventos-home-title">Nossos Eventos.<br /><span>Conhecimento em movimento.</span></h2>
             </div>
             <div className="eventos-home-head__aside">
-              <p>Mostras tecnológicas, olimpíadas estudantis e solenidades que conectam nossos estudantes à prática profissional nas unidades Bangu e Campo Grande.</p>
+              <p>Mostras tecnológicas, olimpíadas estudantis e solenidades que conectam nossos estudantes à prática profissional na Unidade Bangu.</p>
               <a className="button button--gold" href="/eventos.html">
                 Ver todos os eventos <ArrowRight size={16} />
               </a>
@@ -833,55 +821,27 @@ export default function Home() {
         <section className="locations-section" id="unidades" aria-labelledby="locations-title">
           <div className="locations-top">
             <div>
-              <Eyebrow>PERTO DE VOCÊ</Eyebrow>
-              <h2 id="locations-title">Presente no Rio.<br /><span>Conectado a você.</span></h2>
+              <Eyebrow>NOSSA UNIDADE</Eyebrow>
+              <h2 id="locations-title">Presente em Bangu.<br /><span>Conectado a você.</span></h2>
             </div>
-            <p>O CTA está presente em Bangu e em Campo Grande, na Zona Oeste do Rio de Janeiro. Entre em contato para consultar as unidades, disponibilidade e a melhor forma de chegar.</p>
+            <p>O CTA está presente em Bangu, na Zona Oeste do Rio de Janeiro. Confira o endereço da nossa unidade, veja a localização no mapa ou trace sua rota.</p>
           </div>
-          <div className="location-cards">
-            <div
-              className={`location-card location-card--west${activeMapUnit === "bangu" ? " location-card--active" : ""}`}
-              onClick={() => setActiveMapUnit("bangu")}
-            >
-              <span className="location-card__index">UNIDADE 01 · ZONA OESTE</span>
+          <div className="location-cards location-cards--single">
+            <div className="location-card location-card--west location-card--active">
+              <span className="location-card__index">NOSSA UNIDADE · ZONA OESTE</span>
               <MapPin size={22} />
-              <h3>Bangu</h3>
-              <p>Campus da Universidade Cândido Mendes</p>
+              <h3>CTA – Unidade Bangu</h3>
+              <p>
+                Campus da Universidade Cândido Mendes
+                <br />
+                Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ
+              </p>
               <div className="location-card__actions">
-                <button
-                  type="button"
-                  className="location-map-trigger"
-                  onClick={() => setActiveMapUnit("bangu")}
-                >
+                <a className="location-map-trigger" href="#mapa-unidade">
                   Ver no mapa interativo
-                </button>
-                <a
-                  href="https://wa.me/5521994368367?text=Ol%C3%A1%2C%20CTA!%20Gostaria%20de%20saber%20mais%20sobre%20a%20unidade%20Bangu."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Consultar unidade <ArrowUpRight size={15} />
                 </a>
-              </div>
-            </div>
-            <div
-              className={`location-card location-card--north${activeMapUnit === "campogrande" ? " location-card--active" : ""}`}
-              onClick={() => setActiveMapUnit("campogrande")}
-            >
-              <span className="location-card__index">UNIDADE 02 · ZONA OESTE</span>
-              <MapPin size={22} />
-              <h3>Campo Grande</h3>
-              <p>Rua Cariús, 223 — Campo Grande</p>
-              <div className="location-card__actions">
-                <button
-                  type="button"
-                  className="location-map-trigger"
-                  onClick={() => setActiveMapUnit("campogrande")}
-                >
-                  Ver no mapa interativo
-                </button>
                 <a
-                  href="https://wa.me/5521994368367?text=Ol%C3%A1%2C%20CTA!%20Gostaria%20de%20saber%20mais%20sobre%20a%20unidade%20Campo%20Grande."
+                  href="https://wa.me/5521994368367?text=Ol%C3%A1%2C%20CTA!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Unidade%20Bangu."
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -891,35 +851,19 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="interactive-map-shell">
+          <div className="interactive-map-shell" id="mapa-unidade">
             <div className="interactive-map-bar">
               <div className="interactive-map-bar__info">
                 <span className="pulse-dot" />
                 <div>
-                  <strong>{mapUnits[activeMapUnit].title}</strong>
-                  <span>{mapUnits[activeMapUnit].address}</span>
+                  <strong>{banguUnit.title}</strong>
+                  <span>{banguUnit.address}</span>
                 </div>
               </div>
               <div className="interactive-map-bar__controls">
-                <div className="map-unit-switcher">
-                  <button
-                    type="button"
-                    className={`map-switch-btn${activeMapUnit === "bangu" ? " map-switch-btn--active" : ""}`}
-                    onClick={() => setActiveMapUnit("bangu")}
-                  >
-                    01 · Bangu
-                  </button>
-                  <button
-                    type="button"
-                    className={`map-switch-btn${activeMapUnit === "campogrande" ? " map-switch-btn--active" : ""}`}
-                    onClick={() => setActiveMapUnit("campogrande")}
-                  >
-                    02 · Campo Grande (Rua Cariús, 223)
-                  </button>
-                </div>
                 <a
                   className="button button--gold map-route-btn"
-                  href={mapUnits[activeMapUnit].routeUrl}
+                  href={banguUnit.routeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -930,8 +874,8 @@ export default function Home() {
             <div className="interactive-map-frame-wrap">
               <iframe
                 className="interactive-map-iframe"
-                title="Localização da Unidade CTA no Google Maps"
-                src={mapUnits[activeMapUnit].embedUrl}
+                title="Localização da CTA – Unidade Bangu no Google Maps"
+                src={banguUnit.embedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -967,6 +911,13 @@ export default function Home() {
           <div className="footer-brand-col">
             <Brand variant="white" />
             <p>Formação profissional, conhecimento e novas possibilidades para o Rio de Janeiro.</p>
+            <p className="footer-address">
+              <strong>CTA – Unidade Bangu</strong>
+              <br />
+              Campus da Universidade Cândido Mendes
+              <br />
+              Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ
+            </p>
           </div>
           <div className="footer-links-col">
             <span className="footer-title">EXPLORE</span>
@@ -976,7 +927,7 @@ export default function Home() {
             <a href="/eventos.html">Eventos</a>
             <a href="/sobre-o-cta">Sobre o CTA</a>
             <a href="#comunidade">Comunidade</a>
-            <a href="#unidades">Unidades</a>
+            <a href="#unidades">Unidade</a>
             <a href={APPLY}>Faça sua inscrição <ArrowUpRight size={13} /></a>
           </div>
           <div className="footer-links-col footer-contact-col">

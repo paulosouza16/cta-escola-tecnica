@@ -171,17 +171,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-    const unidadeSelectEnroll = document.getElementById("unidade");
+  const unidadeSelectEnroll = document.getElementById("unidade");
   const ALLOWED_ENROLL_COURSES = {
     Bangu: ["Eletrotécnica", "Enfermagem", "Informática"],
-    "Campo Grande": ["Eletrotécnica", "Informática"],
   };
 
   function syncEnrollCourses(selectedUnit, keepCourse) {
     if (!cursoSelect) return;
-    const allowed = selectedUnit
-      ? ALLOWED_ENROLL_COURSES[selectedUnit] || []
-      : ["Eletrotécnica", "Enfermagem", "Informática"];
+    const unitKey = selectedUnit || "Bangu";
+    const allowed = ALLOWED_ENROLL_COURSES[unitKey] || ["Eletrotécnica", "Enfermagem", "Informática"];
 
     const current = keepCourse !== undefined ? keepCourse : cursoSelect.value;
     cursoSelect.innerHTML = '<option value="">Selecione o curso</option>';
@@ -200,20 +198,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (unidadeSelectEnroll) {
+    unidadeSelectEnroll.value = "Bangu";
     unidadeSelectEnroll.addEventListener("change", () => {
-      syncEnrollCourses(unidadeSelectEnroll.value);
+      unidadeSelectEnroll.value = "Bangu";
+      syncEnrollCourses("Bangu");
     });
   }
 
   if (cursoSelect) {
     const params = new URLSearchParams(window.location.search);
     const cursoParam = params.get("curso");
-    if (cursoParam) {
-      if (cursoParam === "Enfermagem" && unidadeSelectEnroll) {
-        unidadeSelectEnroll.value = "Bangu";
-      }
-      syncEnrollCourses(unidadeSelectEnroll ? unidadeSelectEnroll.value : "", cursoParam);
-    }
+    syncEnrollCourses("Bangu", cursoParam || undefined);
   }
 
   if (enrollForm) {
@@ -364,6 +359,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         enrollForm.reset();
+        if (unidadeSelectEnroll) unidadeSelectEnroll.value = "Bangu";
+        syncEnrollCourses("Bangu", "");
         enrollSuccess?.classList.add("icon-hidden");
         enrollForm.classList.remove("icon-hidden");
       });
@@ -422,7 +419,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Interactive Map Switcher (#unidades)
+  // Mapa Interativo da Unidade (#unidades)
   const mapIframe = document.getElementById("unit-map-iframe");
   const mapTitle = document.getElementById("map-active-title");
   const mapAddress = document.getElementById("map-active-address");
@@ -432,20 +429,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const unitMapData = {
     bangu: {
-      title: "Unidade Bangu · Zona Oeste",
-      address: "Campus da Universidade Cândido Mendes — Bangu, Rio de Janeiro - RJ",
+      title: "CTA – Unidade Bangu",
+      address: "Campus da Universidade Cândido Mendes · Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ",
       embedUrl:
-        "https://maps.google.com/maps?q=Universidade+Candido+Mendes+Bangu+Rio+de+Janeiro&t=&z=16&ie=UTF8&iwloc=&output=embed",
+        "https://maps.google.com/maps?q=Rua+Doze,+409,+Bangu,+Rio+de+Janeiro+-+RJ&t=&z=16&ie=UTF8&iwloc=&output=embed",
       routeUrl:
-        "https://www.google.com/maps/search/?api=1&query=Universidade+Candido+Mendes+Bangu+Rio+de+Janeiro",
-    },
-    campogrande: {
-      title: "Unidade Campo Grande · Zona Oeste",
-      address: "Rua Cariús, 223 — Campo Grande, Rio de Janeiro - RJ",
-      embedUrl:
-        "https://maps.google.com/maps?q=Rua+Carius+223+Campo+Grande+Rio+de+Janeiro&t=&z=16&ie=UTF8&iwloc=&output=embed",
-      routeUrl:
-        "https://www.google.com/maps/search/?api=1&query=Rua+Carius+223+Campo+Grande+Rio+de+Janeiro",
+        "https://www.google.com/maps/dir/?api=1&destination=Rua+Doze%2C+409+-+Bangu%2C+Rio+de+Janeiro+-+RJ",
     },
   };
 
@@ -496,7 +485,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const ALLOWED_COURSES_BY_UNIT = {
     Bangu: ["Eletrotécnica", "Enfermagem", "Informática"],
-    "Campo Grande": ["Eletrotécnica", "Informática"],
   };
 
   const COURSE_LABELS = {
@@ -764,7 +752,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (currentCourse && !allowed.includes(currentCourse)) {
       cursoSelect.value = "";
       if (unitCourseWarning) {
-        unitCourseWarning.textContent = `Atenção: O curso Técnico em ${currentCourse} não é oferecido na Unidade ${selectedUnit} (disponível exclusivamente na Unidade Bangu). A seleção de curso foi limpa — por favor, escolha Eletrotécnica ou Informática.`;
+        unitCourseWarning.textContent = `Atenção: selecione um curso técnico disponível na Unidade Bangu (Eletrotécnica, Enfermagem ou Informática).`;
         unitCourseWarning.classList.remove("icon-hidden");
       }
     } else if (unitCourseWarning) {
@@ -774,9 +762,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (unidadeSelect) {
+    unidadeSelect.value = "Bangu";
     unidadeSelect.addEventListener("change", () => {
+      unidadeSelect.value = "Bangu";
       const prevCourse = cursoSelect ? cursoSelect.value : "";
-      syncCourseOptionsForUnit(unidadeSelect.value, prevCourse);
+      syncCourseOptionsForUnit("Bangu", prevCourse);
       setFieldError(unidadeSelect, "error-bolsao-unidade", false);
     });
   }
@@ -790,18 +780,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function normalizeUnitParam(raw) {
-    if (!raw) return "";
-    const clean = raw
-      .trim()
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-    if (clean === "bangu") return "Bangu";
-    if (clean === "campogrande" || clean === "campo grande" || clean === "campo-grande") {
-      return "Campo Grande";
-    }
-    return "";
+  function normalizeUnitParam(_raw) {
+    return "Bangu";
   }
 
   function normalizeCourseParam(raw) {
@@ -817,12 +797,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return "";
   }
 
-  // Pré-seleção via ?unidade= e ?curso= na URL respeitando a regra de negócio
+  // Pré-seleção via ?curso= na URL (unidade fixa em Bangu)
   const urlParams = new URLSearchParams(window.location.search);
   const preUnit = normalizeUnitParam(urlParams.get("unidade"));
   const preCourse = normalizeCourseParam(urlParams.get("curso"));
 
-  if (preUnit && unidadeSelect) {
+  if (unidadeSelect) {
     unidadeSelect.value = preUnit;
   }
   syncCourseOptionsForUnit(preUnit, preCourse);
@@ -892,9 +872,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cursoSelect,
         "error-bolsao-curso",
         !validCourse,
-        unitVal === "Campo Grande" && courseVal === "Enfermagem"
-          ? "Enfermagem não é oferecida na unidade Campo Grande."
-          : "Selecione um curso válido disponível para a unidade escolhida."
+        "Selecione um curso técnico disponível na Unidade Bangu."
       );
       if (!validCourse) ok = false;
 
@@ -1271,7 +1249,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (newBtn) {
     newBtn.addEventListener("click", () => {
       bolsaoForm.reset();
-      syncCourseOptionsForUnit("", "");
+      if (unidadeSelect) unidadeSelect.value = "Bangu";
+      syncCourseOptionsForUnit("Bangu", "");
       updateGuardianRequirementUI();
       if (successBox) successBox.classList.add("icon-hidden");
       if (stepperNav) stepperNav.classList.remove("icon-hidden");
@@ -1299,8 +1278,7 @@ document.addEventListener("DOMContentLoaded", () => {
       formatosLegiveis: "PDF, JPG ou PNG"
     },
     unidadesCursos: {
-      "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"],
-      "Campo Grande": ["Eletrotécnica", "Informática"]
+      "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"]
     },
     tiposRequerimento: [
       { valor: "Histórico escolar", rotulo: "Histórico escolar", exigeDescricao: false },
@@ -1658,12 +1636,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (consultaCpfEl && !consultaCpfEl.value && student.cpfFormatted) {
       consultaCpfEl.value = student.cpfFormatted;
     }
-    if (secUnidadeEl && student.unidade && !secUnidadeEl.value) {
-      secUnidadeEl.value = student.unidade;
+    if (secUnidadeEl) {
+      secUnidadeEl.value = "Bangu";
       secUnidadeEl.dispatchEvent(new Event("change"));
-      if (secCursoEl && student.curso) {
-        secCursoEl.value = student.curso;
-      }
+    }
+    if (secCursoEl && student.curso && !secCursoEl.value) {
+      secCursoEl.value = student.curso;
     }
 
     renderStudentOwnProtocols();
@@ -1693,18 +1671,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (cadUnidade && cadCurso) {
+      cadUnidade.value = "Bangu";
       cadUnidade.addEventListener("change", () => {
-        const unitVal = cadUnidade.value;
-        const allowed = secConfig.unidadesCursos[unitVal] || [];
+        cadUnidade.value = "Bangu";
+        const allowed = secConfig.unidadesCursos["Bangu"] || ["Eletrotécnica", "Enfermagem", "Informática"];
         Array.from(cadCurso.options).forEach((opt) => {
           if (!opt.value) return;
-          const ok = !unitVal || allowed.includes(opt.value);
+          const ok = allowed.includes(opt.value);
           opt.hidden = !ok;
           opt.disabled = !ok;
         });
-        if (unitVal && cadCurso.value && !allowed.includes(cadCurso.value)) {
-          cadCurso.value = "";
-        }
         const err = document.getElementById("aluno-cad-unidade-error");
         if (err) err.textContent = "";
         cadUnidade.removeAttribute("aria-invalid");
@@ -1751,11 +1727,11 @@ document.addEventListener("DOMContentLoaded", () => {
         setCadErr(cadEmail, "aluno-cad-email-error", "");
       }
 
-      const unVal = cadUnidade ? cadUnidade.value : "";
+      const unVal = cadUnidade ? cadUnidade.value || "Bangu" : "Bangu";
       const curVal = cadCurso ? cadCurso.value : "";
-      const allowedC = secConfig.unidadesCursos[unVal] || [];
+      const allowedC = secConfig.unidadesCursos[unVal] || ["Eletrotécnica", "Enfermagem", "Informática"];
       if (!unVal || !secConfig.unidadesCursos[unVal]) {
-        setCadErr(cadUnidade, "aluno-cad-unidade-error", "Selecione sua unidade (Bangu ou Campo Grande).");
+        setCadErr(cadUnidade, "aluno-cad-unidade-error", "Unidade fixa: CTA – Unidade Bangu.");
       } else {
         setCadErr(cadUnidade, "aluno-cad-unidade-error", "");
       }
@@ -1764,9 +1740,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setCadErr(
           cadCurso,
           "aluno-cad-curso-error",
-          unVal === "Campo Grande"
-            ? "Na unidade Campo Grande estão disponíveis apenas Eletrotécnica e Informática."
-            : "Selecione um curso válido para a unidade escolhida."
+          "Selecione um curso técnico válido da Unidade Bangu."
         );
       } else {
         setCadErr(cadCurso, "aluno-cad-curso-error", "");
@@ -2113,48 +2087,38 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Regra crítica de Unidade e Curso (Bangu = 3 cursos; Campo Grande = somente Eletrotécnica e Informática)
+    // Regra de Unidade e Curso (Unidade única Bangu = Eletrotécnica, Enfermagem e Informática)
     function syncSecretariaUnitCourse(unitVal, desiredCourse) {
       if (!secCurso) return;
-      const allowed = secConfig.unidadesCursos[unitVal] || [];
+      const unitKey = unitVal || "Bangu";
+      const allowed = secConfig.unidadesCursos[unitKey] || ["Eletrotécnica", "Enfermagem", "Informática"];
       const previousCourse = desiredCourse !== undefined ? desiredCourse : secCurso.value;
-      let clearedInvalidCourse = false;
 
       Array.from(secCurso.options).forEach((opt) => {
         if (!opt.value) return;
-        if (!unitVal) {
-          opt.hidden = false;
-          opt.disabled = false;
-          return;
-        }
         const isAllowed = allowed.includes(opt.value);
         opt.hidden = !isAllowed;
         opt.disabled = !isAllowed;
       });
 
-      if (unitVal && previousCourse && !allowed.includes(previousCourse)) {
-        secCurso.value = "";
-        clearedInvalidCourse = true;
-      } else if (previousCourse && (!unitVal || allowed.includes(previousCourse))) {
+      if (previousCourse && allowed.includes(previousCourse)) {
         secCurso.value = previousCourse;
+      } else if (previousCourse) {
+        secCurso.value = "";
       }
 
       if (secUnitNotice) {
-        if (clearedInvalidCourse) {
-          secUnitNotice.textContent =
-            "Atenção: O curso Técnico em Enfermagem é oferecido exclusivamente na unidade Bangu. Como você selecionou Campo Grande, escolha entre Eletrotécnica ou Informática.";
-          secUnitNotice.classList.remove("icon-hidden");
-        } else {
-          secUnitNotice.textContent = "";
-          secUnitNotice.classList.add("icon-hidden");
-        }
+        secUnitNotice.textContent = "";
+        secUnitNotice.classList.add("icon-hidden");
       }
     }
 
     if (secUnidade) {
+      secUnidade.value = "Bangu";
       secUnidade.addEventListener("change", () => {
+        secUnidade.value = "Bangu";
         setSecFieldError(secUnidade, "sec-unidade-error", "");
-        syncSecretariaUnitCourse(secUnidade.value);
+        syncSecretariaUnitCourse("Bangu");
       });
     }
 
@@ -2164,16 +2128,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Pré-seleção via URL (?unidade= e ?curso=) respeitando a regra de negócio
+    // Pré-seleção via URL (?curso=) com unidade fixa em Bangu
     const secParams = new URLSearchParams(window.location.search);
-    const paramUnidade = secParams.get("unidade");
     const paramCurso = secParams.get("curso");
-    const normalizedUnit =
-      paramUnidade && /^bangu$/i.test(paramUnidade.trim())
-        ? "Bangu"
-        : paramUnidade && /^campo\s*grande$/i.test(paramUnidade.trim())
-        ? "Campo Grande"
-        : "";
     const normalizedCourse =
       paramCurso && /^eletrot[eé]cnica$/i.test(paramCurso.trim())
         ? "Eletrotécnica"
@@ -2183,12 +2140,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "Informática"
         : "";
 
-    if (normalizedUnit && secUnidade) {
-      secUnidade.value = normalizedUnit;
-      syncSecretariaUnitCourse(normalizedUnit, normalizedCourse);
-    } else if (normalizedCourse && secCurso) {
-      secCurso.value = normalizedCourse;
+    if (secUnidade) {
+      secUnidade.value = "Bangu";
     }
+    syncSecretariaUnitCourse("Bangu", normalizedCourse);
 
     // Mostrar/ocultar campo de descrição quando Tipo de Requerimento == "Outros"
     function syncTipoRequerimentoUI() {
@@ -2394,12 +2349,12 @@ document.addEventListener("DOMContentLoaded", () => {
         setSecFieldError(secSexo, "sec-sexo-error", "");
       }
 
-      // 5. Unidade e Curso (Regra crítica)
-      const unidadeVal = secUnidade ? secUnidade.value : "";
+      // 5. Unidade e Curso (Unidade fixa em Bangu)
+      const unidadeVal = secUnidade ? secUnidade.value || "Bangu" : "Bangu";
       const cursoVal = secCurso ? secCurso.value : "";
-      const allowedCourses = secConfig.unidadesCursos[unidadeVal] || [];
+      const allowedCourses = secConfig.unidadesCursos[unidadeVal] || ["Eletrotécnica", "Enfermagem", "Informática"];
       if (!unidadeVal || !secConfig.unidadesCursos[unidadeVal]) {
-        markInvalid(secUnidade, "sec-unidade-error", "Selecione a unidade (Bangu ou Campo Grande).");
+        markInvalid(secUnidade, "sec-unidade-error", "Unidade fixa: CTA – Unidade Bangu.");
       } else {
         setSecFieldError(secUnidade, "sec-unidade-error", "");
       }
@@ -2408,9 +2363,7 @@ document.addEventListener("DOMContentLoaded", () => {
         markInvalid(
           secCurso,
           "sec-curso-error",
-          unidadeVal === "Campo Grande"
-            ? "Na unidade Campo Grande estão disponíveis apenas Eletrotécnica e Informática."
-            : "Selecione um curso válido para a unidade escolhida."
+          "Selecione um curso técnico disponível na Unidade Bangu."
         );
       } else {
         setSecFieldError(secCurso, "sec-curso-error", "");
@@ -2718,8 +2671,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (secResetBtn) {
       secResetBtn.addEventListener("click", () => {
         secretariaForm.reset();
+        if (secUnidade) secUnidade.value = "Bangu";
         anexoIds.forEach((id) => updateFileSlotUI(id));
-        syncSecretariaUnitCourse("", "");
+        syncSecretariaUnitCourse("Bangu", "");
         syncTipoRequerimentoUI();
         syncAnexosBySexo();
         if (secSuccess) secSuccess.classList.add("icon-hidden");
@@ -3068,9 +3022,29 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 }
 
+function syncFiltroUnidadeOptions(allReqs) {
+      if (!filtroUnidade) return;
+      const currentVal = filtroUnidade.value;
+      const existingValues = new Set(Array.from(filtroUnidade.options).map((opt) => opt.value));
+      allReqs.forEach((item) => {
+        const unit = String(item.unidade || "").trim();
+        if (unit && !existingValues.has(unit)) {
+          const opt = document.createElement("option");
+          opt.value = unit;
+          opt.textContent = `${unit} (histórico)`;
+          filtroUnidade.appendChild(opt);
+          existingValues.add(unit);
+        }
+      });
+      if (currentVal && existingValues.has(currentVal)) {
+        filtroUnidade.value = currentVal;
+      }
+    }
+
 function renderAdminList() {
       if (!painelLista) return;
       const allReqs = ensureDemoDataIfEmpty();
+      syncFiltroUnidadeOptions(allReqs);
       const q = filtroProtocolo ? filtroProtocolo.value.trim().toLowerCase() : "";
       const st = filtroStatus ? filtroStatus.value : "";
       const un = filtroUnidade ? filtroUnidade.value : "";

@@ -47,10 +47,9 @@ window.CTA_SECRETARIA_CONFIG = {
     formatosLegiveis: "PDF, JPG ou PNG"
   },
 
-  // Regra de Negócio Crítica: Unidades e Cursos permitidos
+  // Regra de Negócio: Unidade única Bangu e cursos permitidos
   unidadesCursos: {
-    "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"],
-    "Campo Grande": ["Eletrotécnica", "Informática"]
+    "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"]
   },
 
   // Lista fácil de editar com os Tipos de Requerimento

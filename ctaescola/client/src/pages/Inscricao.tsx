@@ -123,7 +123,7 @@ export default function Inscricao() {
             <a href="/eventos.html" onClick={() => setMenuOpen(false)}>Eventos</a>
             <a href="/#trilhas" onClick={() => setMenuOpen(false)}>Trilhas</a>
             <a href="/#comunidade" onClick={() => setMenuOpen(false)}>Comunidade</a>
-            <a href="/#unidades" onClick={() => setMenuOpen(false)}>Unidades</a>
+            <a href="/#unidades" onClick={() => setMenuOpen(false)}>Unidade</a>
             <a href="/#contato" onClick={() => setMenuOpen(false)}>Contato</a>
             <a className="mobile-nav-apply" href="/">
               Voltar ao início <ChevronLeft size={16} />
@@ -179,7 +179,7 @@ export default function Inscricao() {
                   </span>
                   <h3>Recebemos os seus dados!</h3>
                   <p>
-                    Sua solicitação de inscrição foi preparada com sucesso. Para atendimento imediato pela secretaria de Bangu ou Campo Grande, confirme o envio direto pelo WhatsApp ou e-mail abaixo:
+                    Sua solicitação de inscrição foi preparada com sucesso. Para atendimento imediato pela secretaria da Unidade Bangu, confirme o envio direto pelo WhatsApp ou e-mail abaixo:
                   </p>
                   <div className="enroll-summary">
                     <div><strong>Nome:</strong> {nome}</div>
@@ -361,11 +361,11 @@ export default function Inscricao() {
 
             <aside className="enroll-aside" aria-label="Informações de atendimento">
               <div className="enroll-aside-card">
-                <span className="enroll-aside-card__tag">UNIDADES · ZONA OESTE</span>
-                <h3>Bangu &amp; Campo Grande</h3>
+                <span className="enroll-aside-card__tag">NOSSA UNIDADE · ZONA OESTE</span>
+                <h3>CTA – Unidade Bangu</h3>
                 <p>
-                  <strong>Bangu:</strong> Campus da Universidade Cândido Mendes.<br />
-                  <strong>Campo Grande:</strong> Rua Cariús, 223.<br />
+                  Campus da Universidade Cândido Mendes<br />
+                  Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ<br />
                   Atendimento presencial e suporte direto para novos alunos.
                 </p>
                 <div className="enroll-contact-list">
@@ -416,6 +416,13 @@ export default function Inscricao() {
               />
             </a>
             <p>Formação profissional, conhecimento e novas possibilidades para o Rio de Janeiro.</p>
+            <p className="footer-address">
+              <strong>CTA – Unidade Bangu</strong>
+              <br />
+              Campus da Universidade Cândido Mendes
+              <br />
+              Rua Doze, 409, Loja A – Bangu, Rio de Janeiro/RJ
+            </p>
           </div>
           <div className="footer-links-col">
             <span className="footer-title">EXPLORE</span>
@@ -425,7 +432,7 @@ export default function Inscricao() {
             <a href="/eventos.html">Eventos</a>
             <a href="/sobre-o-cta">Sobre o CTA</a>
             <a href="/#comunidade">Comunidade</a>
-            <a href="/#unidades">Unidades</a>
+            <a href="/#unidades">Unidade</a>
             <a href="/inscricao">
               Faça sua inscrição <ArrowUpRight size={13} />
             </a>

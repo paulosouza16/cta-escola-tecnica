@@ -7,9 +7,8 @@
  * 1) criarRequerimentoSecretaria:
  *    - Exige HTTPS; aplica rate-limit por IP; verifica honeypot/Turnstile.
  *    - Valida CPF matematicamente; NUNCA registra CPF, RG, nome ou e-mail em logs.
- *    - Valida a REGRA DE NEGÓCIO CRÍTICA:
+ *    - Valida a REGRA DE NEGÓCIO (Unidade única Bangu):
  *        * Bangu: Eletrotécnica, Enfermagem, Informática.
- *        * Campo Grande: SOMENTE Eletrotécnica e Informática.
  *    - Valida anexos obrigatórios conforme o campo "sexo" (Masculino = 5, Feminino = 4).
  *    - Valida tipo (PDF, JPG, PNG), assinatura de bytes (magic bytes) e tamanho máximo.
  *    - Gera protocolo único e sequencial no servidor: CTA-AAAA-000001.
@@ -35,10 +34,9 @@ if (!admin.apps.length) {
 const db = admin.firestore();
 const storage = admin.storage();
 
-// Regras de negócio no servidor
+// Regras de negócio no servidor (Unidade única Bangu)
 const UNIDADES_CURSOS = {
-  "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"],
-  "Campo Grande": ["Eletrotécnica", "Informática"]
+  "Bangu": ["Eletrotécnica", "Enfermagem", "Informática"]
 };
 
 const TIPOS_REQUERIMENTO_VALIDOS = [
@@ -222,14 +220,11 @@ exports.criarRequerimentoSecretaria = onRequest({ cors: true, maxInstances: 10 }
       return res.status(400).json({ error: "Campo sexo inválido." });
     }
 
-    // Validação no servidor da Regra de Negócio Crítica: Unidade x Curso
+    // Validação no servidor da Regra de Negócio: Unidade única Bangu x Curso
     const cursosPermitidos = UNIDADES_CURSOS[unidade];
     if (!cursosPermitidos || !cursosPermitidos.includes(curso)) {
       return res.status(400).json({
-        error:
-          unidade === "Campo Grande"
-            ? "A unidade Campo Grande oferece somente Eletrotécnica e Informática."
-            : "Combinação de unidade e curso inválida."
+        error: "Combinação de unidade e curso inválida. Os cursos disponíveis na Unidade Bangu são Eletrotécnica, Enfermagem e Informática."
       });
     }
 
