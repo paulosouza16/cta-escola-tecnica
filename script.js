@@ -158,15 +158,132 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function formatPhoneMask(raw) {
+    const digits = String(raw || "").replace(/\D/g, "").slice(0, 11);
+    if (digits.length > 6) {
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, digits.length - 4)}-${digits.slice(-4)}`;
+    }
+    if (digits.length > 2) {
+      return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    }
+    if (digits.length > 0) {
+      return `(${digits}`;
+    }
+    return "";
+  }
+
+  function formatCpfMask(raw) {
+    const d = String(raw || "").replace(/\D/g, "").slice(0, 11);
+    if (d.length > 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+    if (d.length > 6) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+    if (d.length > 3) return `${d.slice(0, 3)}.${d.slice(3)}`;
+    return d;
+  }
+
+  function formatCepMask(raw) {
+    const d = String(raw || "").replace(/\D/g, "").slice(0, 8);
+    if (d.length > 5) return `${d.slice(0, 5)}-${d.slice(5)}`;
+    return d;
+  }
+
+  function isValidEnrollCpf(raw) {
+    const cpf = String(raw || "").replace(/\D/g, "");
+    if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(cpf[i]) * (10 - i);
+    let rev = 11 - (sum % 11);
+    if (rev === 10 || rev === 11) rev = 0;
+    if (rev !== Number(cpf[9])) return false;
+    sum = 0;
+    for (let i = 0; i < 10; i++) sum += Number(cpf[i]) * (11 - i);
+    rev = 11 - (sum % 11);
+    if (rev === 10 || rev === 11) rev = 0;
+    return rev === Number(cpf[10]);
+  }
+
+  function maskCpfDisplay(raw) {
+    const d = String(raw || "").replace(/\D/g, "");
+    if (d.length !== 11) return "***.***.***-**";
+    return `***.***.***-${d.slice(-2)}`;
+  }
+
+  function calcEnrollAge(dateStr) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))) return null;
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const birth = new Date(y, m - 1, d);
+    if (
+      Number.isNaN(birth.getTime()) ||
+      birth.getFullYear() !== y ||
+      birth.getMonth() !== m - 1 ||
+      birth.getDate() !== d
+    ) {
+      return null;
+    }
+    const today = new Date();
+    let age = today.getFullYear() - y;
+    const monthDiff = today.getMonth() - (m - 1);
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < d)) age--;
+    return age;
+  }
+
   if (phoneInput) {
     phoneInput.addEventListener("input", (e) => {
-      let digits = e.target.value.replace(/\D/g, "").slice(0, 11);
-      if (digits.length > 6) {
-        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2, digits.length - 4)}-${digits.slice(-4)}`;
-      } else if (digits.length > 2) {
-        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-      } else if (digits.length > 0) {
-        e.target.value = `(${digits}`;
+      e.target.value = formatPhoneMask(e.target.value);
+    });
+  }
+
+  ["respWhatsapp", "alunoWhatsapp"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", (e) => {
+        e.target.value = formatPhoneMask(e.target.value);
+      });
+    }
+  });
+
+  ["respCpf", "alunoCpf"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", (e) => {
+        e.target.value = formatCpfMask(e.target.value);
+      });
+    }
+  });
+
+  const respCepInput = document.getElementById("respCep");
+  const respEnderecoInput = document.getElementById("respEndereco");
+  const hintRespCep = document.getElementById("hint-respCep");
+  let lastQueriedCep = "";
+
+  if (respCepInput) {
+    respCepInput.addEventListener("input", async (e) => {
+      e.target.value = formatCepMask(e.target.value);
+      const digits = e.target.value.replace(/\D/g, "");
+      if (digits.length === 8 && digits !== lastQueriedCep) {
+        lastQueriedCep = digits;
+        try {
+          const resp = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (data && !data.erro && respEnderecoInput) {
+            const sugestao = [
+              data.logradouro,
+              data.bairro ? `– ${data.bairro}` : "",
+              data.localidade && data.uf ? `${data.localidade}/${data.uf}` : data.localidade || ""
+            ]
+              .filter(Boolean)
+              .join(", ")
+              .replace(", –", " –");
+            if (sugestao && !respEnderecoInput.value.trim()) {
+              respEnderecoInput.value = sugestao;
+              if (hintRespCep) {
+                hintRespCep.textContent = "Endereço sugerido pelo CEP — complete com o número e complemento.";
+              }
+            }
+          }
+        } catch {
+          // fallback silencioso se ViaCEP estiver indisponível
+        }
       }
     });
   }
@@ -212,60 +329,111 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const segmentoSelectEnroll = document.getElementById("segmento");
+  const defaultFieldsWrap = document.getElementById("enroll-default-fields");
+  const medioTecnicoFieldsWrap = document.getElementById("enroll-medio-tecnico-fields");
   const cursoReqStar = document.getElementById("curso-req-star");
   const hintCursoEl = document.getElementById("hint-curso");
   const NON_TECHNICAL_SEGMENTS = ["Ensino Médio Geral & EJA", "Qualificação Profissional"];
+  const MEDIO_TECNICO_SEGMENT = "Ensino Médio Técnico";
+  const DEFAULT_FIELD_IDS = ["nome", "email", "telefone"];
+  const MEDIO_TECNICO_FIELD_IDS = [
+    "respNome",
+    "respCpf",
+    "respNascimento",
+    "respWhatsapp",
+    "respEmail",
+    "respCep",
+    "respEndereco",
+    "alunoNome",
+    "alunoCpf",
+    "alunoNascimento",
+    "alunoWhatsapp"
+  ];
 
   function isTechnicalSegment(segValue) {
     return !NON_TECHNICAL_SEGMENTS.includes(String(segValue || "").trim());
   }
 
-  function syncCourseRequirementUI() {
-    if (!cursoSelect) return;
+  function clearFieldErrors(ids) {
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      const errEl = document.getElementById(`error-${id}`);
+      el?.classList.remove("form-input--error", "form-select--error");
+      errEl?.classList.add("icon-hidden");
+    });
+  }
+
+  function setFieldError(id, hasError) {
+    const el = document.getElementById(id);
+    const errEl = document.getElementById(`error-${id}`);
+    if (el) {
+      el.classList.toggle(el.tagName === "SELECT" ? "form-select--error" : "form-input--error", hasError);
+    }
+    if (errEl) {
+      errEl.classList.toggle("icon-hidden", !hasError);
+    }
+  }
+
+  function syncEnrollSegmentUI() {
     const seg = segmentoSelectEnroll ? segmentoSelectEnroll.value : "";
-    const required = isTechnicalSegment(seg);
-    cursoSelect.required = required;
-    if (cursoReqStar) {
-      cursoReqStar.classList.toggle("icon-hidden", !required);
+    const isMedioTec = seg === MEDIO_TECNICO_SEGMENT;
+
+    if (defaultFieldsWrap) {
+      defaultFieldsWrap.classList.toggle("icon-hidden", isMedioTec);
+      defaultFieldsWrap.hidden = isMedioTec;
     }
-    if (hintCursoEl) {
-      hintCursoEl.textContent = required
-        ? "Obrigatório para os cursos técnicos."
-        : "Opcional para este segmento — você pode deixar em branco.";
+    if (medioTecnicoFieldsWrap) {
+      medioTecnicoFieldsWrap.classList.toggle("icon-hidden", !isMedioTec);
+      medioTecnicoFieldsWrap.hidden = !isMedioTec;
     }
-    if (!required) {
-      cursoSelect.classList.remove("form-select--error");
-      document.getElementById("error-curso")?.classList.add("icon-hidden");
+
+    DEFAULT_FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.required = !isMedioTec;
+    });
+    MEDIO_TECNICO_FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.required = isMedioTec;
+    });
+
+    if (isMedioTec) {
+      clearFieldErrors(DEFAULT_FIELD_IDS);
+    } else {
+      clearFieldErrors(MEDIO_TECNICO_FIELD_IDS);
+    }
+
+    if (cursoSelect) {
+      const required = isTechnicalSegment(seg);
+      cursoSelect.required = required;
+      if (cursoReqStar) {
+        cursoReqStar.classList.toggle("icon-hidden", !required);
+      }
+      if (hintCursoEl) {
+        hintCursoEl.textContent = required
+          ? "Obrigatório para os cursos técnicos."
+          : "Opcional para este segmento — você pode deixar em branco.";
+      }
+      if (!required) {
+        clearFieldErrors(["curso"]);
+      }
     }
   }
 
   if (segmentoSelectEnroll) {
-    segmentoSelectEnroll.addEventListener("change", syncCourseRequirementUI);
-    syncCourseRequirementUI();
+    segmentoSelectEnroll.addEventListener("change", syncEnrollSegmentUI);
+    syncEnrollSegmentUI();
   }
 
   if (enrollForm) {
     enrollForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nomeEl = document.getElementById("nome");
-      const emailEl = document.getElementById("email");
-      const telefoneEl = document.getElementById("telefone");
-      const segmentoEl = document.getElementById("segmento");
+      const segmento = segmentoSelectEnroll ? segmentoSelectEnroll.value : "";
+      const isMedioTec = segmento === MEDIO_TECNICO_SEGMENT;
       const unidadeEl = document.getElementById("unidade");
       const cursoEl = document.getElementById("curso");
       const comoConheceuEl = document.getElementById("comoConheceu");
+      const lgpdEl = document.getElementById("enroll-lgpd");
 
-      const errorNome = document.getElementById("error-nome");
-      const errorEmail = document.getElementById("error-email");
-      const errorTelefone = document.getElementById("error-telefone");
-      const errorUnidade = document.getElementById("error-unidade");
-      const errorCurso = document.getElementById("error-curso");
-
-      const nome = nomeEl ? nomeEl.value.trim() : "";
-      const email = emailEl ? emailEl.value.trim() : "";
-      const telefone = telefoneEl ? telefoneEl.value.trim() : "";
-      const telefoneDigits = telefone.replace(/\D/g, "");
-      const segmento = segmentoEl ? segmentoEl.value : "";
       const unidade = unidadeEl ? unidadeEl.value : "";
       const curso = cursoEl ? cursoEl.value : "";
       const comoConheceu = comoConheceuEl ? comoConheceuEl.value : "";
@@ -273,41 +441,94 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let valid = true;
 
-      if (nome.length < 3) {
+      if (!segmento) {
         valid = false;
-        nomeEl?.classList.add("form-input--error");
-        errorNome?.classList.remove("icon-hidden");
+        setFieldError("segmento", true);
       } else {
-        nomeEl?.classList.remove("form-input--error");
-        errorNome?.classList.add("icon-hidden");
+        setFieldError("segmento", false);
       }
 
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!emailValid) {
-        valid = false;
-        emailEl?.classList.add("form-input--error");
-        errorEmail?.classList.remove("icon-hidden");
-      } else {
-        emailEl?.classList.remove("form-input--error");
-        errorEmail?.classList.add("icon-hidden");
-      }
+      let nome = "";
+      let email = "";
+      let telefone = "";
+      let medioTecnicoData = null;
 
-      if (telefoneDigits.length < 10 || telefoneDigits.length > 11) {
-        valid = false;
-        telefoneEl?.classList.add("form-input--error");
-        errorTelefone?.classList.remove("icon-hidden");
+      if (isMedioTec) {
+        const respNome = (document.getElementById("respNome")?.value || "").trim();
+        const respCpf = (document.getElementById("respCpf")?.value || "").trim();
+        const respCpfDigits = respCpf.replace(/\D/g, "");
+        const respNascimento = (document.getElementById("respNascimento")?.value || "").trim();
+        const respAge = calcEnrollAge(respNascimento);
+        const respWhatsapp = (document.getElementById("respWhatsapp")?.value || "").trim();
+        const respWhatsappDigits = respWhatsapp.replace(/\D/g, "");
+        const respEmail = (document.getElementById("respEmail")?.value || "").trim();
+        const respCep = (document.getElementById("respCep")?.value || "").trim();
+        const respCepDigits = respCep.replace(/\D/g, "");
+        const respEndereco = (document.getElementById("respEndereco")?.value || "").trim();
+
+        const alunoNome = (document.getElementById("alunoNome")?.value || "").trim();
+        const alunoCpf = (document.getElementById("alunoCpf")?.value || "").trim();
+        const alunoCpfDigits = alunoCpf.replace(/\D/g, "");
+        const alunoNascimento = (document.getElementById("alunoNascimento")?.value || "").trim();
+        const alunoAge = calcEnrollAge(alunoNascimento);
+        const alunoWhatsapp = (document.getElementById("alunoWhatsapp")?.value || "").trim();
+        const alunoWhatsappDigits = alunoWhatsapp.replace(/\D/g, "");
+
+        const checks = [
+          ["respNome", respNome.length >= 5 && respNome.includes(" ")],
+          ["respCpf", isValidEnrollCpf(respCpf)],
+          ["respNascimento", respAge !== null && respAge >= 18 && respAge <= 110],
+          ["respWhatsapp", respWhatsappDigits.length >= 10 && respWhatsappDigits.length <= 11],
+          ["respEmail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(respEmail)],
+          ["respCep", respCepDigits.length === 8],
+          ["respEndereco", respEndereco.length >= 8],
+          ["alunoNome", alunoNome.length >= 5 && alunoNome.includes(" ")],
+          ["alunoCpf", isValidEnrollCpf(alunoCpf) && alunoCpfDigits !== respCpfDigits],
+          ["alunoNascimento", alunoAge !== null && alunoAge >= 10 && alunoAge <= 95],
+          ["alunoWhatsapp", alunoWhatsappDigits.length >= 10 && alunoWhatsappDigits.length <= 11]
+        ];
+
+        checks.forEach(([id, ok]) => {
+          setFieldError(id, !ok);
+          if (!ok) valid = false;
+        });
+
+        nome = alunoNome;
+        email = respEmail.toLowerCase();
+        telefone = alunoWhatsapp;
+        medioTecnicoData = {
+          alunoCpf: formatCpfMask(alunoCpf),
+          alunoNascimento,
+          alunoWhatsapp: formatPhoneMask(alunoWhatsapp),
+          responsavelNome: respNome,
+          responsavelCpf: formatCpfMask(respCpf),
+          responsavelNascimento: respNascimento,
+          responsavelWhatsapp: formatPhoneMask(respWhatsapp),
+          responsavelEmail: respEmail.toLowerCase(),
+          responsavelCep: formatCepMask(respCep),
+          responsavelEndereco: respEndereco
+        };
       } else {
-        telefoneEl?.classList.remove("form-input--error");
-        errorTelefone?.classList.add("icon-hidden");
+        nome = (document.getElementById("nome")?.value || "").trim();
+        email = (document.getElementById("email")?.value || "").trim();
+        telefone = (document.getElementById("telefone")?.value || "").trim();
+        const telefoneDigits = telefone.replace(/\D/g, "");
+
+        const nomeOk = nome.length >= 3;
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const telOk = telefoneDigits.length >= 10 && telefoneDigits.length <= 11;
+
+        setFieldError("nome", !nomeOk);
+        setFieldError("email", !emailOk);
+        setFieldError("telefone", !telOk);
+        if (!nomeOk || !emailOk || !telOk) valid = false;
       }
 
       if (!unidade || !ALLOWED_ENROLL_COURSES[unidade]) {
         valid = false;
-        unidadeEl?.classList.add("form-select--error");
-        errorUnidade?.classList.remove("icon-hidden");
+        setFieldError("unidade", true);
       } else {
-        unidadeEl?.classList.remove("form-select--error");
-        errorUnidade?.classList.add("icon-hidden");
+        setFieldError("unidade", false);
       }
 
       const allowedCoursesForUnit = ALLOWED_ENROLL_COURSES[unidade] || [];
@@ -316,12 +537,14 @@ document.addEventListener("DOMContentLoaded", () => {
         : !curso || allowedCoursesForUnit.includes(curso);
       if (!cursoValido) {
         valid = false;
-        cursoEl?.classList.add("form-select--error");
-        errorCurso?.classList.remove("icon-hidden");
+        setFieldError("curso", true);
       } else {
-        cursoEl?.classList.remove("form-select--error");
-        errorCurso?.classList.add("icon-hidden");
+        setFieldError("curso", false);
       }
+
+      const lgpdOk = Boolean(lgpdEl && lgpdEl.checked);
+      setFieldError("enroll-lgpd", !lgpdOk);
+      if (!lgpdOk) valid = false;
 
       const enrollErrorEl = document.getElementById("enroll-error");
       if (enrollErrorEl) {
@@ -329,7 +552,11 @@ document.addEventListener("DOMContentLoaded", () => {
         enrollErrorEl.classList.add("icon-hidden");
       }
 
-      if (!valid) return;
+      if (!valid) {
+        const firstErr = enrollForm.querySelector(".form-input--error, .form-select--error, #error-enroll-lgpd:not(.icon-hidden)");
+        firstErr?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
 
       const submitBtnEnroll = enrollForm.querySelector("button[type='submit']");
       if (submitBtnEnroll) submitBtnEnroll.disabled = true;
@@ -352,7 +579,9 @@ document.addEventListener("DOMContentLoaded", () => {
           segmento: segmento || "",
           comoConheceu: comoConheceu || "",
           criadoEm: nowIso,
-          status: "Pendente de Contato"
+          status: "Pendente de Contato",
+          consentimentoLgpd: true,
+          ...(medioTecnicoData || {})
         };
 
         if (typeof window.firebase !== "undefined" && window.firebase.firestore) {
@@ -362,6 +591,14 @@ document.addEventListener("DOMContentLoaded", () => {
           await window.firebase.firestore().collection("inscricoes").doc(docId).set(inscPayload);
           savedToDatabase = true;
         } else {
+          const restFields = {};
+          Object.entries(inscPayload).forEach(([k, v]) => {
+            if (typeof v === "boolean") {
+              restFields[k] = { booleanValue: v };
+            } else {
+              restFields[k] = { stringValue: String(v ?? "") };
+            }
+          });
           const firestoreUrl =
             "https://firestore.googleapis.com/v1/projects/" +
             firestoreConfig.projectId +
@@ -372,19 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const resp = await fetch(firestoreUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              fields: {
-                nome: { stringValue: inscPayload.nome },
-                email: { stringValue: inscPayload.email },
-                telefone: { stringValue: inscPayload.telefone },
-                unidade: { stringValue: inscPayload.unidade },
-                curso: { stringValue: inscPayload.curso },
-                segmento: { stringValue: inscPayload.segmento },
-                comoConheceu: { stringValue: inscPayload.comoConheceu },
-                criadoEm: { stringValue: inscPayload.criadoEm },
-                status: { stringValue: inscPayload.status }
-              }
-            })
+            body: JSON.stringify({ fields: restFields })
           });
           if (!resp.ok) {
             throw new Error(`HTTP ${resp.status}`);
@@ -407,17 +632,34 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const summaryItems = isMedioTec && medioTecnicoData
+        ? [
+            ["Segmento", segmento],
+            ["Unidade", "CTA – Unidade Bangu"],
+            curso ? ["Curso de interesse", curso] : null,
+            ["Responsável Financeiro", medioTecnicoData.responsavelNome],
+            ["CPF do responsável", maskCpfDisplay(medioTecnicoData.responsavelCpf)],
+            ["WhatsApp do responsável", medioTecnicoData.responsavelWhatsapp],
+            ["E-mail do responsável", medioTecnicoData.responsavelEmail],
+            ["CEP", medioTecnicoData.responsavelCep],
+            ["Endereço", medioTecnicoData.responsavelEndereco],
+            ["Aluno", nome],
+            ["CPF do aluno", maskCpfDisplay(medioTecnicoData.alunoCpf)],
+            ["WhatsApp do aluno", medioTecnicoData.alunoWhatsapp],
+            comoConheceu ? ["Como nos conheceu", comoConheceu] : null
+          ].filter(Boolean)
+        : [
+            ["Segmento", segmento],
+            ["Nome", nome],
+            ["E-mail", email],
+            ["WhatsApp", telefone],
+            ["Unidade", "CTA – Unidade Bangu"],
+            curso ? ["Curso de interesse", curso] : null,
+            comoConheceu ? ["Como nos conheceu", comoConheceu] : null
+          ].filter(Boolean);
+
       if (enrollSummary) {
         enrollSummary.innerHTML = "";
-        const summaryItems = [
-          ["Nome", nome],
-          ["E-mail", email],
-          ["WhatsApp", telefone],
-          segmento ? ["Segmento", segmento] : null,
-          ["Unidade", "CTA – Unidade Bangu"],
-          curso ? ["Curso de interesse", curso] : null,
-          comoConheceu ? ["Como nos conheceu", comoConheceu] : null
-        ].filter(Boolean);
         summaryItems.forEach(([label, val]) => {
           const row = document.createElement("div");
           const strong = document.createElement("strong");
@@ -429,15 +671,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const msgLines = [
-        "Olá, CTA! Gostaria de realizar minha inscrição:",
-        `• Nome: ${nome}`,
-        `• E-mail: ${email}`,
-        `• WhatsApp: ${telefone}`,
-        segmento ? `• Segmento: ${segmento}` : null,
-        `• Unidade: ${unidade}`,
-        curso ? `• Curso de interesse: ${curso}` : null,
-        comoConheceu ? `• Como conheceu: ${comoConheceu}` : null,
-      ].filter(Boolean);
+        "Olá, CTA! Sua jornada de formação técnica começa aqui — enviei meus dados:",
+        ...summaryItems.map(([label, val]) => `• ${label}: ${val}`)
+      ];
 
       const textEncoded = encodeURIComponent(msgLines.join("\n"));
       if (whatsappLink) {
@@ -460,9 +696,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         enrollForm.reset();
+        lastQueriedCep = "";
+        if (hintRespCep) {
+          hintRespCep.textContent = "Informe o CEP com 8 dígitos.";
+        }
         if (unidadeSelectEnroll) unidadeSelectEnroll.value = "Bangu";
         syncEnrollCourses("Bangu", "");
-        syncCourseRequirementUI();
+        clearFieldErrors(["segmento", "unidade", "curso", "enroll-lgpd", ...DEFAULT_FIELD_IDS, ...MEDIO_TECNICO_FIELD_IDS]);
+        syncEnrollSegmentUI();
         enrollSuccess?.classList.add("icon-hidden");
         enrollForm.classList.remove("icon-hidden");
       });

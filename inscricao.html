@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Faça já sua inscrição no CTA Escola Técnica. Cursos técnicos de Eletrotécnica, Enfermagem e Informática em Bangu, Rio de Janeiro."
+      content="Sua jornada de formação técnica começa aqui! Inscreva-se no CTA Escola Técnica — Unidade Bangu, Rio de Janeiro."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Faça já sua inscrição! — CTA Escola Técnica" />
+    <meta property="og:title" content="Sua jornada de formação técnica começa aqui! — CTA Escola Técnica" />
     <meta
       property="og:description"
-      content="Preencha o formulário de inscrição do CTA Escola Técnica e dê o próximo passo na sua formação."
+      content="Sua jornada de formação técnica começa aqui! Escolha seu segmento e registre seus dados no CTA Escola Técnica."
     />
     <meta property="og:image" content="https://cta-escola-tecnica.onrender.com/logo-cta-amarela.png" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261225_6" />
-    <title>Faça já sua inscrição! — CTA Escola Técnica</title>
+    <link rel="stylesheet" href="styles.css?v=20261225_7" />
+    <title>Sua jornada de formação técnica começa aqui! — CTA Escola Técnica</title>
   </head>
   <body>
     <div class="site-shell" id="inicio">
@@ -97,8 +97,8 @@
           <div class="enroll-grid">
             <div class="enroll-card">
               <div class="enroll-card__head">
-                <h2>Formulário de Inscrição</h2>
-                <p>Campos marcados com <span class="required-legend">*</span> são de preenchimento obrigatório.</p>
+                <h2>Sua jornada de formação técnica começa aqui!</h2>
+                <p>Selecione primeiro o <strong>segmento</strong> desejado. Campos marcados com <span class="required-legend">*</span> são obrigatórios.</p>
               </div>
 
               <div id="enroll-success" class="enroll-success icon-hidden" role="status" aria-live="polite">
@@ -140,61 +140,10 @@
 
               <form id="enroll-form" class="enroll-form" novalidate>
                 <div class="form-field">
-                  <label class="form-label" for="nome">
-                    Nome <span class="req">*</span>
-                  </label>
-                  <input
-                    class="form-input"
-                    type="text"
-                    id="nome"
-                    name="nome"
-                    placeholder="Nome Completo"
-                    required
-                    autocomplete="name"
-                  />
-                  <span class="form-error icon-hidden" id="error-nome">Por favor, informe seu nome completo.</span>
-                </div>
-
-                <div class="form-row">
-                  <div class="form-field">
-                    <label class="form-label" for="email">
-                      E-mail <span class="req">*</span>
-                    </label>
-                    <input
-                      class="form-input"
-                      type="email"
-                      id="email"
-                      name="email"
-                      placeholder="seuemail@exemplo.com"
-                      required
-                      autocomplete="email"
-                    />
-                    <span class="form-error icon-hidden" id="error-email">Informe um endereço de e-mail válido.</span>
-                  </div>
-
-                  <div class="form-field">
-                    <label class="form-label" for="telefone">
-                      WhatsApp <span class="req">*</span>
-                    </label>
-                    <input
-                      class="form-input"
-                      type="tel"
-                      id="telefone"
-                      name="telefone"
-                      placeholder="(21) 99999-9999"
-                      required
-                      maxlength="15"
-                      autocomplete="tel"
-                    />
-                    <span class="form-error icon-hidden" id="error-telefone">Informe um número de WhatsApp válido com DDD.</span>
-                  </div>
-                </div>
-
-                <div class="form-field">
                   <label class="form-label" for="segmento">
-                    Segmento
+                    Segmento <span class="req">*</span>
                   </label>
-                  <select class="form-select" id="segmento" name="segmento">
+                  <select class="form-select" id="segmento" name="segmento" required>
                     <option value="">Escolha o segmento</option>
                     <option value="Ensino Médio Técnico">Ensino Médio Técnico</option>
                     <option value="Técnico de nível médio / Pós-Médio">Técnico de nível médio / Pós-Médio</option>
@@ -202,6 +151,248 @@
                     <option value="Qualificação Profissional">Qualificação Profissional</option>
                     <option value="Ensino Médio Geral & EJA">Ensino Médio Geral &amp; EJA</option>
                   </select>
+                  <span class="form-hint" id="hint-segmento">Para Ensino Médio Técnico, serão solicitados os dados do responsável financeiro e do aluno.</span>
+                  <span class="form-error icon-hidden" id="error-segmento">Por favor, selecione o segmento desejado.</span>
+                </div>
+
+                <!-- Campos para segmentos regulares (Pós-Médio, Especialização, Qualificação, EJA) -->
+                <div id="enroll-default-fields" class="enroll-conditional-group">
+                  <div class="form-field">
+                    <label class="form-label" for="nome">
+                      Nome completo <span class="req">*</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      type="text"
+                      id="nome"
+                      name="nome"
+                      placeholder="Nome completo"
+                      required
+                      autocomplete="name"
+                    />
+                    <span class="form-error icon-hidden" id="error-nome">Por favor, informe seu nome completo.</span>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-field">
+                      <label class="form-label" for="email">
+                        E-mail <span class="req">*</span>
+                      </label>
+                      <input
+                        class="form-input"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        required
+                        autocomplete="email"
+                      />
+                      <span class="form-error icon-hidden" id="error-email">Informe um endereço de e-mail válido.</span>
+                    </div>
+
+                    <div class="form-field">
+                      <label class="form-label" for="telefone">
+                        WhatsApp <span class="req">*</span>
+                      </label>
+                      <input
+                        class="form-input"
+                        type="tel"
+                        id="telefone"
+                        name="telefone"
+                        placeholder="(21) 99999-9999"
+                        required
+                        maxlength="15"
+                        autocomplete="tel"
+                      />
+                      <span class="form-error icon-hidden" id="error-telefone">Informe um número de WhatsApp válido com DDD.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Campos obrigatórios exclusivos para Ensino Médio Técnico -->
+                <div id="enroll-medio-tecnico-fields" class="enroll-conditional-group icon-hidden" hidden>
+                  <fieldset class="enroll-fieldset">
+                    <legend class="enroll-fieldset__legend">Dados do Responsável Financeiro</legend>
+
+                    <div class="form-field">
+                      <label class="form-label" for="respNome">
+                        Nome completo do responsável financeiro <span class="req">*</span>
+                      </label>
+                      <input
+                        class="form-input"
+                        type="text"
+                        id="respNome"
+                        name="respNome"
+                        placeholder="Nome completo do responsável financeiro"
+                        autocomplete="name"
+                      />
+                      <span class="form-error icon-hidden" id="error-respNome">Informe o nome completo do responsável financeiro.</span>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-field">
+                        <label class="form-label" for="respCpf">
+                          CPF do responsável <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="text"
+                          id="respCpf"
+                          name="respCpf"
+                          inputmode="numeric"
+                          maxlength="14"
+                          placeholder="000.000.000-00"
+                        />
+                        <span class="form-error icon-hidden" id="error-respCpf">Informe um CPF válido para o responsável financeiro.</span>
+                      </div>
+
+                      <div class="form-field">
+                        <label class="form-label" for="respNascimento">
+                          Data de nascimento do responsável <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="date"
+                          id="respNascimento"
+                          name="respNascimento"
+                        />
+                        <span class="form-error icon-hidden" id="error-respNascimento">Informe uma data de nascimento válida (maior de 18 anos).</span>
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-field">
+                        <label class="form-label" for="respWhatsapp">
+                          WhatsApp do responsável <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="tel"
+                          id="respWhatsapp"
+                          name="respWhatsapp"
+                          placeholder="(21) 99999-9999"
+                          maxlength="15"
+                          autocomplete="tel"
+                        />
+                        <span class="form-error icon-hidden" id="error-respWhatsapp">Informe um WhatsApp válido com DDD para o responsável.</span>
+                      </div>
+
+                      <div class="form-field">
+                        <label class="form-label" for="respEmail">
+                          E-mail do responsável <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="email"
+                          id="respEmail"
+                          name="respEmail"
+                          placeholder="responsavel@exemplo.com"
+                          autocomplete="email"
+                        />
+                        <span class="form-error icon-hidden" id="error-respEmail">Informe um e-mail válido para o responsável financeiro.</span>
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-field">
+                        <label class="form-label" for="respCep">
+                          CEP <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="text"
+                          id="respCep"
+                          name="respCep"
+                          inputmode="numeric"
+                          maxlength="9"
+                          placeholder="00000-000"
+                          autocomplete="postal-code"
+                        />
+                        <span class="form-hint" id="hint-respCep">Informe o CEP com 8 dígitos.</span>
+                        <span class="form-error icon-hidden" id="error-respCep">Informe um CEP válido com 8 dígitos.</span>
+                      </div>
+
+                      <div class="form-field">
+                        <label class="form-label" for="respEndereco">
+                          Endereço completo (rua, nº, compl., bairro, cidade/UF) <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="text"
+                          id="respEndereco"
+                          name="respEndereco"
+                          placeholder="Ex.: Rua Doze, 409, Apto 101 – Bangu, Rio de Janeiro/RJ"
+                          maxlength="240"
+                          autocomplete="street-address"
+                        />
+                        <span class="form-error icon-hidden" id="error-respEndereco">Informe o endereço completo com número e bairro.</span>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="enroll-fieldset">
+                    <legend class="enroll-fieldset__legend">Dados do Aluno</legend>
+
+                    <div class="form-field">
+                      <label class="form-label" for="alunoNome">
+                        Nome completo do aluno <span class="req">*</span>
+                      </label>
+                      <input
+                        class="form-input"
+                        type="text"
+                        id="alunoNome"
+                        name="alunoNome"
+                        placeholder="Nome completo do aluno"
+                      />
+                      <span class="form-error icon-hidden" id="error-alunoNome">Informe o nome completo do aluno.</span>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-field">
+                        <label class="form-label" for="alunoCpf">
+                          CPF do aluno <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="text"
+                          id="alunoCpf"
+                          name="alunoCpf"
+                          inputmode="numeric"
+                          maxlength="14"
+                          placeholder="000.000.000-00"
+                        />
+                        <span class="form-error icon-hidden" id="error-alunoCpf">Informe um CPF válido e diferente do CPF do responsável.</span>
+                      </div>
+
+                      <div class="form-field">
+                        <label class="form-label" for="alunoNascimento">
+                          Data de nascimento do aluno <span class="req">*</span>
+                        </label>
+                        <input
+                          class="form-input"
+                          type="date"
+                          id="alunoNascimento"
+                          name="alunoNascimento"
+                        />
+                        <span class="form-error icon-hidden" id="error-alunoNascimento">Informe uma data de nascimento válida para o aluno.</span>
+                      </div>
+                    </div>
+
+                    <div class="form-field">
+                      <label class="form-label" for="alunoWhatsapp">
+                        WhatsApp do aluno <span class="req">*</span>
+                      </label>
+                      <input
+                        class="form-input"
+                        type="tel"
+                        id="alunoWhatsapp"
+                        name="alunoWhatsapp"
+                        placeholder="(21) 99999-9999"
+                        maxlength="15"
+                      />
+                      <span class="form-error icon-hidden" id="error-alunoWhatsapp">Informe um WhatsApp válido com DDD para o aluno.</span>
+                    </div>
+                  </fieldset>
                 </div>
 
                 <div class="form-row">
@@ -244,6 +435,16 @@
                     <option value="Passando em frente à unidade">Passando em frente à unidade</option>
                     <option value="Outros">Outros</option>
                   </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="bolsao-checkbox-row" for="enroll-lgpd">
+                    <input type="checkbox" id="enroll-lgpd" name="consentimentoLgpd" required />
+                    <span>
+                      Autorizo o tratamento dos dados informados exclusivamente para contato e matrícula pelo CTA Escola Técnica, conforme a <a href="politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>. <span class="req">*</span>
+                    </span>
+                  </label>
+                  <span class="form-error icon-hidden" id="error-enroll-lgpd">É necessário concordar com a Política de Privacidade para enviar.</span>
                 </div>
 
                 <div class="enroll-submit-row">
@@ -389,8 +590,8 @@
 
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-    <script src="secretaria-config.js?v=20261225_5"></script>
-    <script src="script.js?v=20261225_5"></script>
+    <script src="secretaria-config.js?v=20261225_7"></script>
+    <script src="script.js?v=20261225_7"></script>
   </body>
 </html>
 

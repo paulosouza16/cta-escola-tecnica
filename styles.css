@@ -7516,3 +7516,39 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Inscrição — Blocos Condicionais do Ensino Médio Técnico (Responsável + Aluno)
+   ========================================================================== */
+.enroll-conditional-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.enroll-fieldset {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #d5dce8;
+  border-radius: 8px;
+  background: #f8f9fc;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.enroll-fieldset__legend {
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.inscricao-admin-item__extra {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.5;
+}

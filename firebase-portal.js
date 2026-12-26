@@ -2102,7 +2102,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const st = ins.status || "Pendente de Contato";
         if (statusFiltro && st !== statusFiltro) return false;
         if (!termo) return true;
-        const alvo = [ins.nome, ins.email, ins.telefone, ins.curso, ins.segmento, ins.comoConheceu]
+        const alvo = [
+          ins.nome,
+          ins.email,
+          ins.telefone,
+          ins.curso,
+          ins.segmento,
+          ins.comoConheceu,
+          ins.responsavelNome,
+          ins.responsavelCpf,
+          ins.alunoCpf,
+          ins.responsavelWhatsapp,
+          ins.responsavelCep
+        ]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -2148,18 +2160,41 @@ document.addEventListener("DOMContentLoaded", () => {
         info.appendChild(titleLine);
         info.appendChild(subLine);
 
+        if (ins.responsavelNome) {
+          const extraAluno = document.createElement("div");
+          extraAluno.className = "inscricao-admin-item__extra";
+          extraAluno.textContent = `Aluno: CPF ${ins.alunoCpf || "—"} · Nasc. ${ins.alunoNascimento || "—"} · WhatsApp ${ins.alunoWhatsapp || ins.telefone || "—"}`;
+          info.appendChild(extraAluno);
+
+          const extraResp = document.createElement("div");
+          extraResp.className = "inscricao-admin-item__extra";
+          extraResp.textContent = `Resp. Financeiro: ${ins.responsavelNome} · CPF ${ins.responsavelCpf || "—"} · Nasc. ${ins.responsavelNascimento || "—"} · WhatsApp ${ins.responsavelWhatsapp || "—"} · ${ins.responsavelEmail || "—"} · CEP ${ins.responsavelCep || "—"} · ${ins.responsavelEndereco || "—"}`;
+          info.appendChild(extraResp);
+        }
+
         const actions = document.createElement("div");
         actions.className = "inscricao-admin-item__actions";
 
-        const telDigits = onlyDigits(ins.telefone || "");
+        const telDigits = onlyDigits(ins.alunoWhatsapp || ins.telefone || "");
         if (telDigits.length >= 10) {
           const wppLink = document.createElement("a");
           wppLink.className = "button button--ghost-navy";
           wppLink.href = `https://wa.me/55${telDigits}`;
           wppLink.target = "_blank";
           wppLink.rel = "noopener noreferrer";
-          wppLink.textContent = "WhatsApp";
+          wppLink.textContent = ins.responsavelWhatsapp ? "WhatsApp Aluno" : "WhatsApp";
           actions.appendChild(wppLink);
+        }
+
+        const respTelDigits = onlyDigits(ins.responsavelWhatsapp || "");
+        if (respTelDigits.length >= 10) {
+          const respWppLink = document.createElement("a");
+          respWppLink.className = "button button--ghost-navy";
+          respWppLink.href = `https://wa.me/55${respTelDigits}`;
+          respWppLink.target = "_blank";
+          respWppLink.rel = "noopener noreferrer";
+          respWppLink.textContent = "WhatsApp Resp.";
+          actions.appendChild(respWppLink);
         }
 
         const statusSelect = document.createElement("select");
@@ -2614,7 +2649,17 @@ document.addEventListener("DOMContentLoaded", () => {
           "Curso",
           "Segmento",
           "Como_Conheceu",
-          "Status"
+          "Status",
+          "Aluno_CPF",
+          "Aluno_Nascimento",
+          "Aluno_WhatsApp",
+          "Resp_Financeiro_Nome",
+          "Resp_CPF",
+          "Resp_Nascimento",
+          "Resp_WhatsApp",
+          "Resp_Email",
+          "Resp_CEP",
+          "Resp_Endereco"
         ];
         const rows = staffInscricoes.map((i) =>
           [
@@ -2626,7 +2671,17 @@ document.addEventListener("DOMContentLoaded", () => {
             i.curso,
             i.segmento,
             i.comoConheceu,
-            i.status
+            i.status,
+            i.alunoCpf,
+            i.alunoNascimento,
+            i.alunoWhatsapp,
+            i.responsavelNome,
+            i.responsavelCpf,
+            i.responsavelNascimento,
+            i.responsavelWhatsapp,
+            i.responsavelEmail,
+            i.responsavelCep,
+            i.responsavelEndereco
           ]
             .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
             .join(";")

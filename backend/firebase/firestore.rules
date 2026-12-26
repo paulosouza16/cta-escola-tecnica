@@ -51,22 +51,56 @@ service cloud.firestore {
     function isValidInscricaoGeral(data) {
       let allowedKeys = [
         'nome', 'email', 'telefone', 'unidade', 'curso',
-        'segmento', 'comoConheceu', 'criadoEm', 'status'
+        'segmento', 'comoConheceu', 'criadoEm', 'status',
+        'consentimentoLgpd',
+        'alunoCpf', 'alunoNascimento', 'alunoWhatsapp',
+        'responsavelNome', 'responsavelCpf', 'responsavelNascimento',
+        'responsavelWhatsapp', 'responsavelEmail', 'responsavelCep', 'responsavelEndereco'
       ];
       let segmentosNaoTecnicos = ['Ensino Médio Geral & EJA', 'Qualificação Profissional'];
       let cursoOpcionalValido = ('segmento' in data)
         && data.segmento in segmentosNaoTecnicos
         && data.unidade == 'Bangu'
         && data.curso == '';
+      let isMedioTecnico = ('segmento' in data) && data.segmento == 'Ensino Médio Técnico';
+      let medioTecnicoCamposOk = !isMedioTecnico || (
+        data.keys().hasAll([
+          'alunoCpf', 'alunoNascimento', 'alunoWhatsapp',
+          'responsavelNome', 'responsavelCpf', 'responsavelNascimento',
+          'responsavelWhatsapp', 'responsavelEmail', 'responsavelCep', 'responsavelEndereco'
+        ])
+        && data.alunoCpf is string && data.alunoCpf.size() >= 11 && data.alunoCpf.size() <= 14
+        && data.alunoNascimento is string && data.alunoNascimento.size() == 10
+        && data.alunoWhatsapp is string && data.alunoWhatsapp.size() >= 10 && data.alunoWhatsapp.size() <= 25
+        && data.responsavelNome is string && data.responsavelNome.size() >= 5 && data.responsavelNome.size() <= 120
+        && data.responsavelCpf is string && data.responsavelCpf.size() >= 11 && data.responsavelCpf.size() <= 14
+        && data.responsavelNascimento is string && data.responsavelNascimento.size() == 10
+        && data.responsavelWhatsapp is string && data.responsavelWhatsapp.size() >= 10 && data.responsavelWhatsapp.size() <= 25
+        && isValidEmail(data.responsavelEmail)
+        && data.responsavelCep is string && data.responsavelCep.size() >= 8 && data.responsavelCep.size() <= 10
+        && data.responsavelEndereco is string && data.responsavelEndereco.size() >= 8 && data.responsavelEndereco.size() <= 240
+      );
       return data.keys().hasOnly(allowedKeys)
         && data.keys().hasAll(['nome', 'email', 'telefone', 'unidade', 'curso', 'criadoEm'])
         && data.nome is string && data.nome.size() >= 3 && data.nome.size() <= 120
         && isValidEmail(data.email)
         && data.telefone is string && data.telefone.size() >= 10 && data.telefone.size() <= 25
         && (isValidCursoBangu(data.unidade, data.curso) || cursoOpcionalValido)
+        && medioTecnicoCamposOk
         && isValidOptionalString(data, 'segmento', 0, 60)
         && isValidOptionalString(data, 'comoConheceu', 0, 80)
         && isValidOptionalString(data, 'status', 0, 40)
+        && (!('consentimentoLgpd' in data) || data.consentimentoLgpd is bool)
+        && isValidOptionalString(data, 'alunoCpf', 0, 14)
+        && isValidOptionalString(data, 'alunoNascimento', 0, 15)
+        && isValidOptionalString(data, 'alunoWhatsapp', 0, 25)
+        && isValidOptionalString(data, 'responsavelNome', 0, 120)
+        && isValidOptionalString(data, 'responsavelCpf', 0, 14)
+        && isValidOptionalString(data, 'responsavelNascimento', 0, 15)
+        && isValidOptionalString(data, 'responsavelWhatsapp', 0, 25)
+        && isValidOptionalString(data, 'responsavelEmail', 0, 120)
+        && isValidOptionalString(data, 'responsavelCep', 0, 10)
+        && isValidOptionalString(data, 'responsavelEndereco', 0, 240)
         && data.criadoEm is string && data.criadoEm.size() <= 50;
     }
 
