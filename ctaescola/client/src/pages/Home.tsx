@@ -366,8 +366,8 @@ export default function Home() {
             <div className="hero-student" aria-hidden="true">
               <img
                 className="hero-student__img"
-                src="/aluno-cta-2.png"
-                alt="Aluna do CTA Escola Técnica vestindo uniforme branco e amarelo"
+                src="/aluno-cta-2.png?v=20261226"
+                alt="Aluno do CTA Escola Técnica sorrindo com uniforme azul marinho, branco e amarelo"
               />
             </div>
             <div className="hero-copy">
@@ -439,7 +439,7 @@ export default function Home() {
               </div>
               <div className="hero-stamp">
                 <span className="stamp-top">PROJETOS & TECNOLOGIA</span>
-                <strong>Desde<br /><b>2002</b></strong>
+                <strong>Desde<br /><b>2000</b></strong>
                 <span className="stamp-bottom">IDEIAS EM MOVIMENTO</span>
               </div>
               <span className="hero-orbit hero-orbit--one" aria-hidden="true" />
@@ -615,7 +615,7 @@ export default function Home() {
             <p>O Centro de Tecnologia Aplicada atua na formação profissional, promovendo pesquisa e desenvolvimento de projetos. Uma trajetória que combina ensino de qualidade com diálogo próximo ao segmento produtivo.</p>
             <div className="award-callout">
               <div className="award-icon"><Award size={22} /></div>
-              <div><strong>Projetos reconhecidos desde 2002</strong><span>Premiações em mostras de projetos com soluções que empregam tecnologia.</span></div>
+              <div><strong>Projetos reconhecidos desde 2000</strong><span>Premiações em mostras de projetos com soluções que empregam tecnologia.</span></div>
               <span className="award-year">’02</span>
             </div>
             <a className="text-link" href="/sobre-o-cta">Saiba mais sobre o CTA — Conheça nossa história <ArrowUpRight size={16} /></a>
@@ -667,7 +667,7 @@ export default function Home() {
             <div className="community-pulse-item">
               <span className="community-pulse-icon"><Lightbulb size={18} /></span>
               <div>
-                <strong>Mostras de Projetos desde 2002</strong>
+                <strong>Mostras de Projetos desde 2000</strong>
                 <span>Iniciativas estudantis premiadas com foco em tecnologia aplicada.</span>
               </div>
             </div>

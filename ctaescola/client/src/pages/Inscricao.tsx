@@ -391,7 +391,7 @@ export default function Inscricao() {
                   </li>
                   <li>
                     <span className="check-badge"><Check size={12} strokeWidth={3} /></span>
-                    <span>Histórico de <strong>projetos premiados desde 2002</strong> em mostras tecnológicas.</span>
+                    <span>Histórico de <strong>projetos premiados desde 2000</strong> em mostras tecnológicas.</span>
                   </li>
                   <li>
                     <span className="check-badge"><Check size={12} strokeWidth={3} /></span>

@@ -729,7 +729,7 @@ export function SobreOCTA() {
             <div className="enroll-hero__copy">
               <p className="eyebrow eyebrow--light">
                 <span />
-                NOSSA INSTITUIÇÃO · DESDE 2002
+                NOSSA INSTITUIÇÃO · DESDE 2000
               </p>
               <h1 id="page-title">
                 Sobre o <em>CTA</em>
@@ -755,7 +755,7 @@ export function SobreOCTA() {
               </p>
               <h2>Ideias que ganham forma, prática e futuro.</h2>
               <p>
-                O <strong>Centro de Tecnologia Aplicada (CTA — Escola Técnica)</strong> construiu uma trajetória dedicada a transformar curiosidade em competência profissional. Desde 2002, incentivamos nossos alunos a aprender fazendo por meio de aulas práticas, projetos interdisciplinares e mostras tecnológicas premiadas.
+                O <strong>Centro de Tecnologia Aplicada (CTA — Escola Técnica)</strong> construiu uma trajetória dedicada a transformar curiosidade em competência profissional. Desde 2000, incentivamos nossos alunos a aprender fazendo por meio de aulas práticas, projetos interdisciplinares e mostras tecnológicas premiadas.
               </p>
               <p>
                 Atuamos na <strong>Educação Básica</strong> (níveis Fundamental e Médio), na <strong>Educação de Jovens e Adultos (EJA)</strong> e na <strong>Formação Técnica de Nível Médio</strong> em Eletrotécnica, Enfermagem e Informática, preparando o estudante tanto para o ingresso imediato no mercado quanto para o Ensino Superior.
@@ -764,7 +764,7 @@ export function SobreOCTA() {
             <div className="catalog-intro__badges">
               <div className="catalog-badge">
                 <span>HISTÓRICO RECONHECIDO</span>
-                <strong>Projetos &amp; Mostras desde 2002</strong>
+                <strong>Projetos &amp; Mostras desde 2000</strong>
               </div>
               <div className="catalog-badge">
                 <span>FORMAÇÃO TÉCNICA</span>
