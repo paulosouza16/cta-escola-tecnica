@@ -372,7 +372,7 @@ export default function Home() {
             </div>
             <div className="hero-copy">
               <Eyebrow light>CTA · ESCOLA TÉCNICA</Eyebrow>
-              <h1 id="hero-title">Seu futuro não espera.<br /><em>Prepare-se para ele.</em></h1>
+              <h1 id="hero-title">Sua jornada de formação técnica<br /><em>começa aqui!</em></h1>
               <p className="hero-lede">Formação técnica para transformar curiosidade em conhecimento — e conhecimento em novos caminhos.</p>
               <div className="hero-actions">
                 <a className="button button--gold" href="#cursos">Explore os cursos <ArrowRight size={17} /></a>
