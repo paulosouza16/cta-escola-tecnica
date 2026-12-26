@@ -576,7 +576,7 @@ export default function Home() {
               <a className="button button--gold" href="/nossos-cursos">Conheça a proposta <ArrowUpRight size={16} /></a>
             </div>
             <div className="path-student" aria-hidden="true">
-              <img className="path-student__img" src="/aluno-cta-1.png" alt="Aluna do CTA Escola Técnica sorrindo com camisa polo institucional" loading="lazy" />
+              <img className="path-student__img" src="/aluno-cta-1.png?v=20261226" alt="Aluna do CTA Escola Técnica sorrindo com uniforme institucional" loading="lazy" />
             </div>
           </div>
           <div className="path-options">
