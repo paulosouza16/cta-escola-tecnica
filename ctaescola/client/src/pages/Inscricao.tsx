@@ -300,7 +300,8 @@ export default function Inscricao() {
                       <option value="Técnico de nível médio / Pós-Médio">Técnico de nível médio / Pós-Médio</option>
                       <option value="Especialização Técnica">Especialização Técnica</option>
                       <option value="Qualificação Profissional">Qualificação Profissional</option>
-                      <option value="Ensino Médio Geral & EJA">Ensino Médio Geral &amp; EJA</option>
+                      <option value="Supletivo">Supletivo</option>
+                      <option value="Supletivo Técnico">Supletivo Técnico</option>
                     </select>
                   </div>
 

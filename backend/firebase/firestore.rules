@@ -57,7 +57,7 @@ service cloud.firestore {
         'responsavelNome', 'responsavelCpf', 'responsavelNascimento',
         'responsavelWhatsapp', 'responsavelEmail', 'responsavelCep', 'responsavelEndereco'
       ];
-      let segmentosNaoTecnicos = ['Ensino Médio Geral & EJA', 'Qualificação Profissional'];
+      let segmentosNaoTecnicos = ['Supletivo', 'Qualificação Profissional', 'Ensino Médio Geral & EJA'];
       let cursoOpcionalValido = ('segmento' in data)
         && data.segmento in segmentosNaoTecnicos
         && data.unidade == 'Bangu'

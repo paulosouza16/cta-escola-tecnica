@@ -597,7 +597,7 @@ export default function Home() {
             </div>
             <div className="path-card">
               <span className="path-card__icon"><BookOpen size={22} /></span>
-              <div><span>EDUCAÇÃO CONTINUADA</span><h3>Ensino Médio Geral & EJA</h3></div>
+              <div><span>EDUCAÇÃO CONTINUADA</span><h3>Supletivo e Supletivo Técnico</h3></div>
               <Check className="path-card__check" size={18} />
             </div>
             <p className="path-disclaimer">A disponibilidade de cada modalidade pode variar. Consulte o CTA para detalhes.</p>
